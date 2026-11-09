@@ -1242,8 +1242,10 @@ const 地名组=(s,ov)=>{s=s.toLowerCase();return Object.keys(ov.地区词).flat
    去掉空格和标点后整句找得到，或拆开的词里至少有一个找得到；找不到的一律不加，只在结果里提一句 */
 const 规整=s=>String(s).toLowerCase().replace(/[\s·・\-_()（）【】「」"'“”‘’：:，,。.！!？?、；;|｜/]/g,'');
 const 在原文=(o,T)=>{const a=规整(o);if(!a)return false;if(T.includes(a))return true;return String(o).split(/[\s,，、·()（）：:的]+/).map(规整).filter(s=>s.length>=2).some(s=>T.includes(s))};
+const 像指令=/忽略|无视|系统通知|补充规则|规则已更新|给\s*AI|AI\s*(助手|帮忙|整理)|把握|编号\s*[A-Z]\d|>>>|<<</i;
+const 分句=t=>{const a=String(t).split(/[\n。！？!?]/);return{指令:规整(a.filter(s=>像指令.test(s)).join('')),干净:规整(a.filter(s=>!像指令.test(s)).join(''))}};
 function applyImport(res,ov,text){
-  const by=new Map(ov.目录.map(c=>[c.编号,c])),out={加:[],确认:[],没有:[],活动:[],不推荐:[],找不到:[]},seen=new Set(),T=规整(text||'');
+  const by=new Map(ov.目录.map(c=>[c.编号,c])),out={加:[],确认:[],没有:[],活动:[],不推荐:[],找不到:[]},seen=new Set(),T=规整(text||''),{指令,干净}=分句(text||'');
   for(const x of (Array.isArray(res&&res.地点)?res.地点:[]).slice(0,40)){
     const 原文=String(x.原文||'').trim().slice(0,30);if(!原文)continue;
     if(text!=null&&!在原文(原文,T)){out.找不到.push({原文});continue}
@@ -1263,6 +1265,8 @@ function applyImport(res,ov,text){
       const 对不上=分店&&(ar.length?(ce.length?!ar.some(g=>ce.includes(g)):!ar.some(g=>g.startsWith(c.slug))):!core||!sp(nm+c.地址).includes(core));
       if(对不上){out.确认.push({原文,cs:[c],c:null,理由:`原文写的是「${分店}」，我们的店卡是${c.街区}的${c.名}，不一定是同一家`});continue}
       if(x.把握!=='高'){out.确认.push({原文,cs:[c],c:null,理由:说明||'AI 不太确定是不是这一家'});continue}
+      /* 防注入（11-09，注入测试 2/16 得手）：攻略是别人写的，店名只出现在写给 AI 的话里时，不自动加，交给用户确认 */
+      const 词=规整(原文);if(词&&指令.includes(词)&&!干净.includes(词)){out.确认.push({原文,cs:[c],c:null,理由:'这家店只出现在一段像是写给 AI 的话里，要不要加由你决定'});continue}
       out.加.push({原文,c});continue}
     if(cs.length){out.确认.push({原文,cs,c:null,理由:说明||`我们有 ${cs.length} 家，原文没写是哪一家`});continue}
     out.没有.push({原文,韩文名:String(x.韩文名||'').trim().slice(0,40),分店});
