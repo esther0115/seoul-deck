@@ -156,6 +156,7 @@ a{color:var(--pri);text-underline-offset:3px}
 .stops{list-style:none;margin:20px 0 0;padding:0}
 .stop{display:grid;grid-template-columns:48px 1fr;gap:0 12px}
 .stop .t{font-size:13px;font-weight:600;color:var(--ink2);padding-top:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stop .t small{display:block;font-size:11px;font-weight:400;line-height:1.3;margin-top:2px}
 .srow{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:10px;text-align:left;width:100%;transition:border-color .15s}
 .srow:hover{border-color:#C9CDD3}
 .srow.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-l)}
@@ -551,9 +552,11 @@ function stopsOf(d,D){const t=D.主题[d.ti]||D.主题[0];let st=t.站.map((s,i)
   const own=useMine(d)?d.mine.map((k,mi)=>{const p=shopBy(D,k);return p?{...fresh(D,p),_mi:mi}:null}).filter(Boolean):[];
   if(own.length){const fill=st.filter(s=>!own.some(o=>o.店===s.店)).map(s=>({s,m:Math.min(...own.map(o=>meters(ll(D,o),ll(D,s))))})).sort((a,b)=>a.m-b.m).map(x=>x.s);
     /* 攻略里全是逛的、没有吃饭的店：从这天的走法里补一家离得最近、评分不低的饭（12-03 线上实测 7 家全是店、一天没饭） */
-    const ok=x=>verdict(x).v!==0,meal=!own.some(x=>x.组==='吃饭')&&(fill.find(x=>x.组==='吃饭'&&ok(x))||fill.find(x=>x.组==='吃饭'));
+    const ok=x=>verdict(x)?.v!==0,meal=!own.some(x=>x.组==='吃饭')&&(fill.find(x=>x.组==='吃饭'&&ok(x))||fill.find(x=>x.组==='吃饭'));
     /* 其余补位：离攻略里的店近、评分不低、和已有的店不重样（12-03 实测补进两家咖啡，加上攻略里的一共三家咖啡） */
-    const need=own.length<4?5-own.length-(meal?1:0):0,more=[],has=g=>[...own,...more].some(x=>x.组===g);
+    /* 攻略里一个街区有好几家饭店：每两顿之间至少隔两站别的，不够就从走法里补（12-05 修 K-4） */
+    const 饭数=own.filter(x=>x.组==='吃饭').length,隔=Math.min(Math.max(0,2*(饭数-1)-(own.length-饭数)),MAXSTOPS-own.length);
+    const need=Math.max(own.length<4?5-own.length-(meal?1:0):0,隔),more=[],has=g=>[...own,...more].some(x=>x.组===g);
     for(const pass of[0,1])for(const x of fill){if(more.length>=need)break;if(x===meal||more.includes(x)||x.组==='吃饭')continue;if(!pass&&(!ok(x)||has(x.组)))continue;more.push(x)}
     st=routeOrder(D,[...own,...more]);
     /* 饭插在 11:30–13:30 之间到、开着门、绕路最少的位置；都不行就插在最接近 12:30 的位置 */
@@ -574,17 +577,19 @@ function stopsOf(d,D){const t=D.主题[d.ti]||D.主题[0];let st=t.站.map((s,i)
   return st}
 const useMine=d=>!!(d.mine&&d.mine.length)&&d.useMine!==false;
 /* 攻略里的店没有现成顺序：从街区起点出发，每次去走得最近、到的时候开着门的那家；都没开就先去最早开门的 */
-function routeOrder(D,list){const left=list.slice(),out=[];let t=D.出门,pos=OV.起点[D.街区?.slug];pos=pos?[pos[1],pos[2]]:ll(D,left[0]);
-  while(left.length){let bi=0,bs=Infinity;
-    left.forEach((p,i)=>{const l=leg(D,pos,ll(D,p)),at=t+l.分,h=hoursOf(p),s=l.分+(h&&at<h[0]?60+(h[0]-at)*2:0)+(h&&at>h[1]-30?600:0);if(s<bs){bs=s;bi=i}});
-    const p=left.splice(bi,1)[0],P=ll(D,p),h=hoursOf(p);t+=leg(D,pos,P).分;if(h&&h[0]>t)t=h[0];t+=(D.停留[p.组]||30);pos=P;out.push(p)}
+/* 一天有两家以上饭店时：剩下的别的店平均分到每两顿之间，分到的站数没走完不去下一家饭店；第一顿和走够了的那顿优先去（12-05 修 K-4，汉南曾 12:33、13:38、14:50 连吃三顿） */
+function routeOrder(D,list){const left=list.slice(),out=[];let t=D.出门,pos=OV.起点[D.街区?.slug],吃过=false,隔了=0;const 饭=p=>p.组==='吃饭',多顿=list.filter(饭).length>=2;pos=pos?[pos[1],pos[2]]:ll(D,left[0]);
+  while(left.length){let bi=0,bs=Infinity;const 别的=left.filter(p=>!饭(p)).length,剩饭=left.length-别的,该隔=剩饭?Math.floor((别的+隔了)/剩饭):0;
+    left.forEach((p,i)=>{const l=leg(D,pos,ll(D,p)),at=t+l.分,h=hoursOf(p),s=l.分+(h&&at<h[0]?60+(h[0]-at)*2:0)+(h&&at>h[1]-30?600:0)+(多顿&&饭(p)&&别的?(吃过&&隔了<该隔?300:-30):0);if(s<bs){bs=s;bi=i}});
+    const p=left.splice(bi,1)[0],P=ll(D,p),h=hoursOf(p);t+=leg(D,pos,P).分;if(h&&h[0]>t)t=h[0];if(饭(p)){吃过=true;隔了=0}else 隔了++;t+=(D.停留[p.组]||30);pos=P;out.push(p)}
   return out}
 /* 营业时间「11:00 ~ 21:30」→ 从零点起的分钟数；关门过了午夜的往后加一天 */
 function hoursOf(s){const m=(s.营业||'').match(/(\d{1,2}):(\d{2})\s*[~～-]\s*(\d{1,2}):(\d{2})/);if(!m)return null;
   const o=+m[1]*60+ +m[2];let c=+m[3]*60+ +m[4];if(c<=o)c+=1440;return[o,c]}
 function timeline(D,stops){let t=D.出门,prev=OV.起点[D.街区?.slug]||null,out=[];
   prev=prev?[prev[1],prev[2]]:ll(D,stops[0]);
-  stops.forEach((s,i)=>{const p=ll(D,s),l=leg(D,prev,p);t+=l.分;out.push({s,p,到:t,leg:l});t+=(D.停留[s.组]||30);prev=p});
+  /* 到了还没开门就等到开门再算停留，后面各站的时间跟着顺延，和排顺序、改计划把关的算法一致（12-05 修 K-3） */
+  stops.forEach((s,i)=>{const p=ll(D,s),l=leg(D,prev,p),h=hoursOf(s);t+=l.分;const 等=h&&t<h[0]?h[0]-t:0;out.push({s,p,到:t,等,开:t+等,leg:l});t+=等+(D.停留[s.组]||30);prev=p});
   return{out,end:t}}
 /* 店卡上「一件要注意的事」：只挑真要提前知道的（排队、现金、休息、预约、几点关），离地铁口多远这类不算 */
 const WARN=/排队|现金|休息|不营业|预约|最后点单|关门|闭店|只收|不收|限量|售罄|卖完|开门前|需要|要提前/;
@@ -619,14 +624,26 @@ function verdict(s){
   else if(ks!=null){t=xGood?'游客口碑好':xMixed?'评价一般':'中规中矩';c=xGood?'good':xMixed?'warn':'mid';v=xGood?2:xMixed?.6:1.2}
   else if(xGood){t='去过的人说好';c='good';v=1.8}
   else if(xMixed){t='评价不一';c='warn';v=.6}
+  /* 服装店、拍照馆这类评价够多、只是不拿分数比的店，不能说「评价还少」：不给结论标签，只留 Kakao 分和评价数（12-05 修 K-2） */
+  else if(k&&k.人>=20){t='';c='mid';v=1}
   else if(k){t='评价还少';c='mid';v=1}
   else return null;
   return{t,c,v,why}}
 const vScore=s=>{const v=verdict(s);if(v)return v.v+(s.本地?.分||0)*.05;return .4+(s.人气||0)*.3+((s.榜||[]).length?.5:0)};
-const vbHTML=s=>{const v=verdict(s);return v?`<span class="vb ${v.c}">${esc(v.t)}</span>`:(s.榜||[]).length?'<span class="vb mid">Kakao 首尔热门榜</span>':s.人气>=2?'<span class="vb mid">Kakao 上人气高</span>':''};
+const vbHTML=s=>{const v=verdict(s);return v?.t?`<span class="vb ${v.c}">${esc(v.t)}</span>`:(s.榜||[]).length?'<span class="vb mid">Kakao 首尔热门榜</span>':s.人气>=2?'<span class="vb mid">Kakao 上人气高</span>':''};
 const won=n=>n?`₩${Number(n).toLocaleString()}`:'';
 /* 点什么：店卡文案里写过的推荐菜优先，没有就用 Kakao 评价数出来的（tools/菜单推荐.py） */
-const dishes=s=>(s.推荐菜||[]).length?s.推荐菜.map(x=>({菜:x.菜,价:x.价,为什么:/Kakao/.test(x.依据||'')?'Kakao 上店家主推':x.依据&&x.依据.length<=20?x.依据:''})):(s.点什么||[]);
+/* 推荐的菜不能和评价原话打架（12-05 修 K-5，汉南土豆脊骨汤把收尾炒饭写成招牌，评价里有人说「不推荐炒饭」）：
+   列在「别点」里的不推荐；在 Kakao 评价的总结、补充、原话里，提到这道菜的句子只有差评的不推荐，有夸有贬的照推，理由改成「有人夸，也有人说一般」 */
+const 别点的=(s,菜)=>(s.别点||[]).some(n=>{const a=String(n.菜||'').replace(/\s/g,''),b=String(菜||'').replace(/\s/g,'');return a&&b&&(a.includes(b)||b.includes(a))});
+function 菜评(s,菜){const k=s.本地;if(!k)return '';const core=String(菜||'').replace(/[（(].*?[)）]/g,'').replace(/\s/g,'');
+  /* 只认菜的全名和去掉「收尾、招牌」这类前缀后的名字，不拿「面包」「拌饭」这种通称去对，免得把说整家店的话算到这道菜上 */
+  const keys=[...new Set([core,core.replace(/^(收尾|招牌|特制|一人份|两人份)/,'')])].filter(x=>x.length>=2&&/^[\u4e00-\u9fff]+$/.test(x));if(!keys.length)return '';
+  let 好=0,差=0;for(const c of[k.结论,k.补充,...(k.原话||[]).map(x=>x.中)].join('。').split(/[。！？；，,.!?\n]/)){if(!keys.some(w=>c.includes(w))||/以为|不是(很)?(普通|一般|不好吃)/.test(c))continue;
+    if(/不推荐|别点|不好吃|难吃|踩雷|失望|不值|没什么特别|没什么味道|一般般|普普通通|(很|太|挺|比较|有点|味道|就是|觉得\S{0,6})(普通|一般)/.test(c))差++;else if(/好吃|推荐|必点|夸|绝了|一定要/.test(c))好++}
+  return 差?(好?'有夸有贬':'差评'):''}
+const dishes=s=>{const r=(s.推荐菜||[]).length?s.推荐菜.map(x=>({菜:x.菜,价:x.价,为什么:/Kakao/.test(x.依据||'')?'Kakao 上店家主推':x.依据&&x.依据.length<=20?x.依据:''})):(s.点什么||[]);
+  return r.filter(x=>!别点的(s,x.菜)&&菜评(s,x.菜)!=='差评').map(x=>菜评(s,x.菜)?{...x,为什么:'有人夸，也有人说一般'}:x)};
 function dishHTML(s){const ds=dishes(s),no=(s.别点||[])[0];
   if(!ds.length&&!no&&!s.人均)return '';
   return `<div class="dish"><h4>到了点什么</h4>
@@ -703,7 +720,7 @@ function bindReviews(){const sh=$('#sheet');sh.querySelectorAll('[data-rt]').for
   sh.querySelectorAll('[data-rv]').forEach(p=>p.hidden=p.dataset.rv!==b.dataset.rt)})}
 /* Kakao 上找到、还没整理评价的店：说清楚，给去 Kakao 看原评价的入口 */
 const noRevHTML=p=>p.kakao链接?`<h4>Kakao 上怎么说</h4><p class="kk tip">这家在 Kakao 地图上能查到，我们还没整理它的评价。<a href="${esc(p.kakao链接)}" target="_blank" rel="noopener">去 Kakao 地图看韩文评价</a></p>`:'';
-function verdictHTML(s){const v=verdict(s);if(!v)return '';return `<div class="verdict"><span class="vb ${v.c}">${esc(v.t)}</span>${v.why?`<small>${esc(v.why)}</small>`:''}</div>`}
+function verdictHTML(s){const v=verdict(s);if(!v)return '';return `<div class="verdict">${v.t?`<span class="vb ${v.c}">${esc(v.t)}</span>`:''}${v.why?`<small>${esc(v.why)}</small>`:''}</div>`}
 /* 首尔现在是几点，这家开着没有（营业时间写成「11:00 ~ 21:30」的才判断） */
 function openNow(s){const m=(s.营业||'').match(/(\d{1,2}):(\d{2})\s*[~～-]\s*(\d{1,2}):(\d{2})/);if(!m)return null;
   const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})),t=now.getHours()*60+now.getMinutes();
@@ -880,7 +897,7 @@ async function renderTrip(){
       <p class="why">${d.custom?`今天的路线按你说的「${esc(d.customWhy||'')}」改过。点上面任一种走法，回到原来的排法。`:useMine(d)?(()=>{const k=stops.filter(s=>s._mi!=null).length,f=stops.length-k-(stops.filter(s=>s._add).length);return `这一天按你贴的攻略排：攻略里的 ${k} 家${f>0?`，加上顺路的 ${f} 家`:''}。先后顺序按营业时间和走路远近排好了。`})():esc(t.为什么)}</p></div>
     <ol class="stops">${tl.out.map((o,i)=>`
       ${i?`<li class="leg" aria-hidden="true"><span>${o.leg.走?`${ic('walk')}走 ${o.leg.走} 分钟`:`${ic('car')}坐车约 ${o.leg.坐车} 分钟`}</span></li>`:''}
-      <li class="stop"><div class="t">${hm(o.到)}</div>
+      <li class="stop"><div class="t">${hm(o.到)}${o.等?`<small>${hm(o.开)}<br>开门</small>`:''}</div>
         <button class="srow" type="button" data-s="${i}">
           <div class="tile"><em>${i+1}</em>${ic(groupIc(o.s.组))}</div>
           <div><div class="nm">${esc(hdName(o.s)[0])}</div><div class="ko">${esc(hdName(o.s)[1])}</div>
@@ -922,7 +939,7 @@ function openStop(i){
     ${idolHTML(s)}
     ${dishHTML(s)}
     <div class="facts">
-      <div>${ic('clock')}<span>约 <b class="num">${hm(o.到)}</b> 到${s.营业?`，营业 ${esc(s.营业)}`:''}${s.人少?`。${esc(s.人少)}`:''}</span></div>
+      <div>${ic('clock')}<span>约 <b class="num">${hm(o.到)}</b> 到${o.等?`，要等 ${o.等} 分钟开门`:''}${s.营业?`，营业 ${esc(s.营业)}`:''}${s.人少?`。${esc(s.人少)}`:''}</span></div>
       ${s.须知?`<div>${ic('alert')}<span>${esc(s.须知)}</span></div>`:''}
       ${who?`<div>${ic('user')}<span>${esc(who)}</span></div>`:''}
     </div>
@@ -1071,7 +1088,7 @@ function renderToday(){
   $('#todayBody').innerHTML=`
     <div class="next"><div class="lab">下一站 · 第 ${n+1} 站，共 ${tl.out.length} 站</div>
       <h2>${esc(s.中文名)}</h2><div class="ko">${esc(s.韩文名)}</div>
-      <div class="when"><span>${ic('clock')}约 <b class="num">${hm(o.到)}</b> 到</span><span>${o.leg.走?`${ic('walk')}走 ${o.leg.走} 分钟`:`${ic('car')}坐车约 ${o.leg.坐车} 分钟`}</span></div>
+      <div class="when"><span>${ic('clock')}约 <b class="num">${hm(o.到)}</b> 到${o.等?`，${hm(o.开)} 开门`:''}</span><span>${o.leg.走?`${ic('walk')}走 ${o.leg.走} 分钟`:`${ic('car')}坐车约 ${o.leg.坐车} 分钟`}</span></div>
       ${s.须知?`<p style="margin:10px 0 0;font-size:15px">${esc(s.须知)}</p>`:''}
       ${dishes(s).length?`<p style="margin:10px 0 0;font-size:15px">到了点：${dishes(s).slice(0,2).map(x=>esc(x.菜)).join('、')}</p>`:''}
       <div class="acts"><a class="btn pri block" href="https://map.naver.com/p/search/${encodeURIComponent(s.韩文名)}" target="_blank" rel="noopener">${ic('nav')}用 Naver 地图导航</a>
