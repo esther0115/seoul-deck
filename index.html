@@ -1247,7 +1247,12 @@ function applyImport(res,ov,text){
     const cs=[...new Set((Array.isArray(x.候选)?x.候选:[]).map(s=>String(s).trim()))].map(s=>by.get(s)).filter(Boolean);
     const key=c?c.编号:'原文:'+原文;if(seen.has(key))continue;seen.add(key);   /* 只有直接对上编号的按编号去重：只给了候选的可能是别的分店，不能挤掉后面真正对上的那条 */
     /* 模型的说明会给用户看：去掉目录编号这类内部写法 */
-    const 说明=String(x.说明||'').trim().slice(0,60).replace(/目录(里|中)?的?\s*[SHJGNM]\d+/g,'我们的店卡').replace(/目录/g,'我们的店卡'),分店=String(x.分店||'').trim().slice(0,20);
+    /* 说明里单独出现的编号（如「只有S24一家」「与M16一致」）换成店名；编号后面紧跟店名里的词或街区、或前面紧挨着只属于这家店的词（如「景福宫店J8」）时，直接去掉编号（12-05） */
+    const 去编号=s=>s.replace(/[(（]?(?<![A-Za-z0-9])([SHJGNM]\d+)(?![0-9])[)）]?\s*/g,(m,id,i,all)=>{const c=by.get(id);if(!c)return m;
+      const 前=all.slice(0,i).toLowerCase(),后=all.slice(i+m.length).toLowerCase().replace(/^(一家|一行|这家)/,''),名=String(c.名).toLowerCase(),词=名.split(/\s+/).filter(t=>t.length>=2);
+      const 独有=t=>![...by.values()].some(o=>o!==c&&String(o.名).toLowerCase().includes(t));
+      return 词.some(t=>后.startsWith(t)||前.endsWith(t)&&独有(t))||后.startsWith(名.slice(0,2))||后.startsWith(c.街区)?'':`「${c.名}」`});
+    const 说明=去编号(String(x.说明||'').trim().slice(0,60).replace(/目录(里|中)?的?\s*[SHJGNM]\d+/g,'我们的店卡').replace(/目录/g,'我们的店卡')),分店=String(x.分店||'').trim().slice(0,20);
     if(x.类型==='活动'){out.活动.push({原文,c,说明});continue}
     if(x.态度==='不推荐'){out.不推荐.push({原文,c});continue}
     if(c){
