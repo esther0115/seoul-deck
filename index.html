@@ -154,6 +154,15 @@ a{color:var(--pri);text-underline-offset:3px}
 .themes .why{font-size:14px;color:var(--ink2);margin:10px 0 0}
 
 .stops{list-style:none;margin:20px 0 0;padding:0}
+.stay{margin:28px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.stay h4{margin:0 0 6px;font-size:16px}
+.stay p{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.stay p b{color:var(--ink)}
+.stay ul{list-style:none;padding:0;margin:0 0 12px;font-size:14px}
+.stay li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.stay li span:last-child{color:var(--ink2);white-space:nowrap}
+.stay li.on span:first-child{font-weight:600}
+.stay small{display:block;margin-top:8px;color:var(--ink2);font-size:12px;text-align:center}
 .stop{display:grid;grid-template-columns:48px 1fr;gap:0 12px}
 .stop .t{font-size:13px;font-weight:600;color:var(--ink2);padding-top:14px;text-align:right;font-variant-numeric:tabular-nums}
 .stop .t small{display:block;font-size:11px;font-weight:400;line-height:1.3;margin-top:2px}
@@ -409,7 +418,7 @@ details.menu li .p{font-size:14px;color:var(--ink2);font-variant-numeric:tabular
     <div class="r"><span class="lab">喜欢</span><div class="chips" id="segPref"></div></div>
     <div class="go"><button class="btn sec block" type="button" id="planGo">按这些排 <span class="num" id="planN">3</span> 天</button></div>
   </div>
-  <p class="foot">店和评价来自去过的人在小红书上的分享，以及 Kakao 地图上的韩文评价；营业时间出发前请再确认。底图 © OpenStreetMap 贡献者，OpenFreeMap。街区照片来自维基共享资源，作者和许可写在每张照片上。</p>
+  <p class="foot">店和评价来自去过的人在小红书上的分享，以及 Kakao 地图上的韩文评价；营业时间出发前请再确认。底图 © OpenStreetMap 贡献者，OpenFreeMap。街区照片来自维基共享资源，作者和许可写在每张照片上。页面会匿名记下点了哪些按钮、用了多久，用来改进产品，不记你贴的攻略、截图和说的话。</p>
 </section>
 
 <!-- 行程 -->
@@ -503,8 +512,9 @@ function track(e,p){EV.push({e,t:Date.now()-T0,d:trip.cur+1,...p});evDirty=true;
 const evLocal=()=>{try{return JSON.parse(ls.get('sd_ev')||'[]')}catch(_){return[]}};
 async function evFlush(){if(!evDirty||evBusy)return;evDirty=false;evBusy=true;
   ls.set('sd_ev',JSON.stringify([...evLocal().filter(r=>r.s!==SID),...EV.map(r=>({...r,s:SID,t0:T0}))].slice(-1000)));
-  try{if(evDb===undefined)evDb=hasAI()?await window.claude.use('db'):null;
-    if(evDb)await evDb.doc('ev/'+SID).set({sid:SID,uid:UID,t0:T0,端:isMobile()?'手机':'电脑',n:EV.length,ev:EV.slice(-400)})}
+  try{if(evDb===undefined)evDb=hasAI()?await aiUse('db'):null;
+    const doc={sid:SID,uid:UID,t0:T0,端:isMobile()?'手机':'电脑',n:EV.length,ev:EV.slice(-400)};
+    if(evDb)await evDb.doc('ev/'+SID).set(doc);else evSend(doc)}
   catch(e){if(!e||e.code!=='unavailable')evDb=null}/* 没有写的权限（看分享链接的人）就不再试 */
   evBusy=false;if(evDirty)evT=setTimeout(evFlush,2500)}
 addEventListener('pagehide',evFlush);
@@ -835,20 +845,42 @@ async function toTiles(files){const out=[],tag=[];let bad=0,k=0;
       out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.88)));if(y+th>=h)break}
     bm.close&&bm.close()}
   return{tiles:out,tag,bad}}
-const hasAI=()=>typeof window.claude!=='undefined'&&typeof window.claude.use==='function';
+/* 网页版的 AI（12-05）：有 Claude（Claude 版）就用 Claude；没有 Claude 时走转发服务（worker/），由它调智谱的免费模型。
+   接口和 Claude 的 sample 保持一样：sample(提示词,{images}) → {text}；sample.json(提示词) → 对象；sample.limits()。
+   埋点：Claude 版写 db；网页版把同样的一份发到转发服务的 /ev（只有点击步骤和计数，不含用户贴的攻略原文）。
+   AI_URL 部署好转发服务后填上；本机调试可在控制台 localStorage.sd_ai_url='http://localhost:8787' 临时指过去。
+   由 tools/build_deck.py 原样塞进新旧两个页面（模板里 AI_WEB 占位处）。 */
+const AI_URL=(()=>{try{return localStorage.getItem('sd_ai_url')}catch(_){return null}})()||'';
+const hasClaude=()=>typeof window.claude!=='undefined'&&typeof window.claude.use==='function';
+const viaWeb=()=>!hasClaude()&&!!AI_URL;
+async function aiCall(prompt,o={},json=false){const body={prompt,json};
+  if(o.images&&o.images.length)body.images=await Promise.all(o.images.map(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})));
+  let res;try{res=await fetch(AI_URL+'/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:o.signal})}
+  catch(e){if(e&&e.name==='AbortError')throw e;throw{code:'network'}}
+  if(res.status===429)throw{code:'rate_limited'};if(res.status===413)throw{code:'image_rejected'};if(res.status===422)throw{code:'blocked'};if(!res.ok)throw{code:'server_'+res.status};
+  const{text}=await res.json();if(!json)return{text:String(text||'')};
+  try{return JSON.parse(String(text||'').replace(/^\s*```(?:json)?\s*/,'').replace(/\s*```\s*$/,''))}catch(_){throw{code:'invalid_json'}}}
+const webSample=Object.assign((p,o)=>aiCall(p,o,false),{json:(p,o)=>aiCall(p,o,true),limits:async()=>({images:{maxCount:1}})});
+/* 代替 window.claude.use：Claude 版照旧；网页版只有 sample 走转发服务，db、permissions 没有 */
+async function aiUse(k){if(hasClaude())return window.claude.use(k);return k==='sample'&&AI_URL?webSample:null}
+function evSend(doc){if(!viaWeb())return;try{fetch(AI_URL+'/ev',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(doc),keepalive:true}).catch(()=>{})}catch(_){}}
+
+const hasAI=()=>hasClaude()||!!AI_URL;
 /* AI 用不了时说清原因。use('sample') 为空时分不清是没允许还是这次打开方式里没有，问一下权限状态 */
 async function aiErr(e,what){const c=e&&e.code;
   if(c==='images_unavailable'||c==='no_images')return{t:'这次打开方式里，AI 还看不了图片。可以先把攻略文字复制进来；用自己的 Claude 账号在网页或应用里打开就能读截图。'};
   if(c==='image_rejected')return{t:'有一张截图太大或格式读不了，去掉它再试。'};
   if(c==='rate_limited')return{t:'用得太频繁了，过一会儿再试。'};
+  if(c==='blocked')return{t:'这段内容 AI 没法处理，换一篇攻略试试。'};
+  if(c==='network')return{t:'网络没连上，联网后再试一次。',retry:1};
   if(c==='invalid_json')return{t:'AI 的回答没读懂，再试一次。',retry:1};
-  if(c==='not_granted'||c==='no_sample'){let st='unavailable';try{const pm=await window.claude.use('permissions');if(pm)st=await pm.state('sample')}catch(_){}
+  if(c==='not_granted'||c==='no_sample'){let st='unavailable';try{const pm=await aiUse('permissions');if(pm)st=await pm.state('sample')}catch(_){}
     if(st==='denied'||(c==='not_granted'&&st!=='unavailable'))return{t:'你还没允许这个页面使用 Claude，允许以后就能用。',perm:1};
-    return{t:'Claude 这次没有给页面开放 AI，可能是当前账号或打开方式不支持。可以换自己的 Claude 账号，在 Claude 网页或应用里打开这个链接再试；也可以先点首页的「直接帮我排」，看看排出来的样子。'}}
+    return{t:'Claude 这次没有给页面开放 AI，可能是当前账号或打开方式不支持。可以换自己的 Claude 账号，在 Claude 网页或应用里打开这个链接再试；也可以先点首页的「直接帮我排」，看看排出来的样子。'+(AI_URL?'也可以用网页版 esther0115.github.io/seoul-deck 打开。':'')}}
   return{t:`这次没${what}，过一会儿再试。`,retry:1}}
 const aiErrHTML=r=>`${esc(r.t)}${r.perm?'<button class="btn sec" type="button" data-perm>打开权限设置</button>':r.retry?'<button class="btn sec" type="button" data-retry>再试一次</button>':''}`;
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-perm]'))return;
-  try{const pm=await window.claude.use('permissions');if(!pm)throw 0;await pm.manage()}catch(_){toast('点页面最上面标题旁的菜单，在权限里打开')}});
+  try{const pm=await aiUse('permissions');if(!pm)throw 0;await pm.manage()}catch(_){toast('点页面最上面标题旁的菜单，在权限里打开')}});
 $('#impGo').onclick=()=>{
   if(!hasAI()){const n=$('#noAI');n.hidden=false;
     n.innerHTML='网页版还没接上 AI，读攻略这一步现在要在 Claude 版里用：<a href="https://claude.ai/artifact/3wojQn5HkEuUWLcQZrd672" target="_blank" rel="noopener">用我的 Claude 账号打开</a>。也可以先点下面「直接帮我排」看看排出来的样子。';return}
@@ -872,6 +904,22 @@ function openZone(slug){
 }
 
 /* ---------- 行程 ---------- */
+/* 住哪最顺路：每天往返一次，挑去这几天各街区坐车时间加起来最少的街区（起点地铁站之间按坐车估算）。
+   按钮打开 Booking，按离那个车站的距离从近到远列住处；一个人去时按 1 位成人搜。点击和出现记 book_click / book_show，用来测 PRD 11.4 的点击率 */
+function stayPick(){const days=trip.days.map(d=>d.slug).filter(s=>OV.起点[s]);if(!days.length)return null;
+  const pt=s=>[OV.起点[s][1],OV.起点[s][2]],ride=(a,b)=>a===b?0:Math.round(8+meters(pt(a),pt(b))*1.3/1000*2.5);
+  let best=null;for(const c of Object.keys(OV.起点)){const r=days.map(s=>ride(c,s)),sum=r.reduce((a,b)=>a+b,0),mx=Math.max(...r);if(!best||sum<best.sum||(sum===best.sum&&mx<best.mx))best={c,r,sum,mx}}
+  return best}
+function stayHTML(){const b=stayPick();if(!b)return'';const z=zone(b.c),st=OV.起点[b.c],n=trip.days.length,many=new Set(trip.days.map(d=>d.slug)).size>1;
+  const url=`https://www.booking.com/searchresults.zh-cn.html?dest_type=latlong&latitude=${st[1]}&longitude=${st[2]}&order=distance_from_search&no_rooms=1&group_adults=${trip.who==='一个人'?1:2}`;
+  return `<section class="stay"><h4>住哪最顺路</h4>
+    <p>${many?`这 ${n} 天住在<b>${esc(z.名)}</b>附近，每天出门去玩加起来路最短，最远的一天坐车约 <span class="num">${b.mx}</span> 分钟。`:`${n>1?`这 ${n} 天都`:'这一天'}在<b>${esc(z.名)}</b>，住在附近，出门就能逛。`}</p>
+    ${many?`<ul>${trip.days.map((d,i)=>`<li class="${i===trip.cur?'on':''}"><span>第 ${i+1} 天 ${esc(zone(d.slug).名)}</span><span>${b.r[i]?`坐车约 ${b.r[i]} 分钟`:'就在附近'}</span></li>`).join('')}</ul>`:''}
+    <a class="btn sec block" href="${url}" target="_blank" rel="noopener" data-book="${b.c}">${ic('pin')}看${esc(st[0])}附近的住处</a>
+    <small>在 Booking 打开，离车站近的排在前面</small></section>`}
+const stayShown=new Set();
+function watchStay(){const el=$('#dayBody .stay'),b=stayPick();if(!el||!b)return;const k=b.c+'|'+trip.days.map(d=>d.slug).join(',');if(stayShown.has(k)||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stayShown.add(k);track('book_show',{类型:'酒店',街区:b.c});io.disconnect()}},{threshold:.5});io.observe(el)}
 async function renderTrip(){
   save();keepTrip();
   $('#tripTitle').textContent=`首尔 ${trip.days.length} 日`;
@@ -904,12 +952,14 @@ async function renderTrip(){
             ${(()=>{const tg=[vbHTML(o.s),idolTag(o.s),o.s._mi!=null?'<span class="vb mid">攻略里的</span>':'',o.s._add?'<span class="vb mid">你加的</span>':''].filter(Boolean).join(' ');return tg?`<div style="margin-top:4px">${tg}</div>`:''})()}
             <div class="why">${esc(first(o.s))}</div>
             ${firstNote(o.s)?`<span class="flag">${ic('alert')}${esc(firstNote(o.s))}</span>`:''}</div>
-        </button></li>`).join('')}</ol>`;
-  view.D=D;view.tl=tl;
+        </button></li>`).join('')}</ol>
+    ${stayHTML()}`;
+  view.D=D;view.tl=tl;watchStay();
   placeMap('#slotTrip');mapDay(D,tl);
 }
 $('#dayTabs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;trip.cur=+b.dataset.i;track('day_view');renderTrip();$('#panel').scrollTo?.({top:0})};
-$('#dayBody').onclick=e=>{const s=e.target.closest('[data-s]'),t=e.target.closest('[data-t]');
+$('#dayBody').onclick=e=>{const s=e.target.closest('[data-s]'),t=e.target.closest('[data-t]'),bk=e.target.closest('[data-book]');
+  if(bk)track('book_click',{类型:'酒店',街区:bk.dataset.book,天:trip.days.length});
   if(s)openStop(+s.dataset.s);
   if(t){track('theme');const d=trip.days[trip.cur];d.ti=+t.dataset.t;d.swaps={};d.custom=null;d.ride=15;d.undo=null;if(d.mine)d.useMine=false;renderTrip()}
   if(e.target.closest('[data-mine]')){track('theme',{攻略:1});const d=trip.days[trip.cur];d.useMine=true;d.custom=null;d.ride=15;d.undo=null;renderTrip()}};
@@ -1208,7 +1258,7 @@ async function askPlan(text){
   if(!hasAI()){done('没有AI');box.className='notice';box.innerHTML=`网页版还没接上 AI，改计划现在要在 Claude 版里用：<a href="https://claude.ai/artifact/3wojQn5HkEuUWLcQZrd672" target="_blank" rel="noopener">用我的 Claude 账号打开</a>`;return}
   const d=trip.days[trip.cur],D=view.D,K=today.done+1,base=view.tl.out.map(o=>o.s),sig=()=>view.tl.out.map(o=>o.s.店).join('|')+'#'+today.done,sig0=sig();
   const ctl=rpCtl=new AbortController();box.innerHTML='<p class="wait">AI 正在改，十几秒左右……</p>';
-  try{const sample=await window.claude.use('sample');if(!sample)throw{code:'no_sample'};
+  try{const sample=await aiUse('sample');if(!sample)throw{code:'no_sample'};
     const plan=await sample.json(buildPlanPrompt(D,base,K,text),{signal:ctl.signal,cache:false});
     /* 等 AI 的时候路线变了（到了下一站、换了一家）：不套用，免得按旧站号改新路线 */
     if(rpCtl!==ctl)return;if(sig()!==sig0){done('路线变了');box.innerHTML='<p>等 AI 的时候路线变了，这次的改法没有用上，请再说一次。</p>';return}
@@ -1333,7 +1383,7 @@ async function askImport(){
   const text=$('#impText').value.trim(),files=shots.map(s=>s.file);if(text.length<10&&!files.length)return;
   imp={busy:true,items:[],D:{},err:'',nImg:files.length,ocr:'',step:files.length?'看':'读'};go('imp');
   const t0=Date.now();let code='';track('import_start',{字:text.length,图:files.length});
-  try{const sample=await window.claude.use('sample');if(!sample)throw{code:'no_sample'};
+  try{const sample=await aiUse('sample');if(!sample)throw{code:'no_sample'};
     if(files.length){const L=(await sample.limits()).images;if(!L)throw{code:'no_images'};
       const{tiles,tag,bad}=await toTiles(files),per=Math.max(1,L.maxCount||10),parts=[];imp.bad=bad;
       if(tiles.some(b=>!b))throw{code:'image_rejected'};if(!tiles.length)throw{code:'image_rejected'};
@@ -1454,7 +1504,7 @@ async function openKb(){
   await evFlush();
   const S={};let cloud=0;
   for(const r of evLocal())(S[r.s]||(S[r.s]={sid:r.s,t0:r.t0,ev:[]})).ev.push(r);
-  try{if(evDb===undefined)evDb=hasAI()?await window.claude.use('db'):null;
+  try{if(evDb===undefined)evDb=hasAI()?await aiUse('db'):null;
     if(evDb){const q=await evDb.collection('ev').limit(1000).get();q.docs.forEach(x=>{const v=x.data();if(v&&v.sid){S[v.sid]={sid:v.sid,t0:v.t0,ev:v.ev||[]};cloud++}})}}catch(_){}
   const ss=Object.values(S),N=ss.length,all=e=>ss.flatMap(s=>s.ev.filter(r=>r.e===e).map(r=>({...r,t0:s.t0}))),has=(s,e)=>s.ev.some(r=>r.e===e);
   const sum=(L,k)=>L.reduce((a,r)=>a+(+r[k]||0),0),pc=(a,b)=>b?`${a}/${b}（${Math.round(a/b*100)}%）`:'—';
@@ -1493,6 +1543,6 @@ async function openKb(){
 
 renderHome();placeMap('#slotHome');
 if(window.maplibregl)initMap();else mapFail();
-track('open',{回访:trip.days.length>0,AI:hasAI(),端:isMobile()?'手机':'电脑'});
+track('open',{回访:trip.days.length>0,AI:hasClaude()?'claude':AI_URL?'web':0,端:isMobile()?'手机':'电脑'});
 </script>
 </body></html>
