@@ -567,7 +567,7 @@ const shareDec=str=>{try{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/')),b
   if(sh&&Array.isArray(sh.d)&&sh.d.length){
     saved={n:Math.min(6,Math.max(1,+sh.n||sh.d.length)),who:sh.w==='1'?'一个人':'和朋友',prefs:Array.isArray(sh.p)?sh.p:[],subs:Array.isArray(sh.q)?sh.q:[],pace:sh.pc||'正常',cur:+sh.c||0,
       days:sh.d.filter(x=>x&&x.s).map(x=>{const sw={};if(x.sw&&typeof x.sw==='object')Object.entries(x.sw).forEach(([k,v])=>{sw[k]={店:v}});
-        return{slug:x.s,ti:+x.t||0,swaps:sw,...(Array.isArray(x.m)?{mine:x.m,useMine:x.u!==0}:{}),...(Array.isArray(x.cu)?{custom:x.cu,customWhy:x.cw||'',ride:+x.r||15}:{}),...(+x.st?{start:+x.st}:{}),...(+x.en?{end:+x.en}:{}),
+        return{slug:x.s,ti:+x.t||0,pick:1,swaps:sw,...(Array.isArray(x.m)?{mine:x.m,useMine:x.u!==0}:{}),...(Array.isArray(x.cu)?{custom:x.cu,customWhy:x.cw||'',ride:+x.r||15}:{}),...(+x.st?{start:+x.st}:{}),...(+x.en?{end:+x.en}:{}),
           ...(x.nt&&x.nt.s?{night:{slug:x.nt.s,ti:+x.nt.t||0,swaps:Object.fromEntries(Object.entries(x.nt.sw||{}).map(([k,v])=>[k,{店:v}]))}}:{})}})};
     if(saved.days.length)fromShare=true}}
 /* 排好的行程（每天的街区、换过的卡、加的店、改过的计划、今天走到的进度）存下来，关掉再开、没网都还在 */
@@ -603,9 +603,10 @@ const subHit=t=>(t.细||[]).filter(k=>trip.subs.has(k));
 const paceScore=t=>trip.pace==='特种兵'?(t.站数||0)*2:trip.pace==='慢慢逛'?-(t.站数||0)*2-(t.走||0)/5:0;
 /* 片区（12-07）：pn 不给时只在默认可选的走法里挑（片区专属的走法要用户自己点片区）；给了就只在这一片的走法里挑，'' 是街区核心那片 */
 /* 12-07：「晚上」的走法只在晚上一段里选；sh（这一天时间短，落地、返程当天）时优先「半天」的走法，平时不排半天 */
+const themeScore=(t,sh)=>{const ps=t.偏好.filter(p=>p!=='一个人'),hit=ps.filter(p=>trip.prefs.has(p)).length;
+  return (trip.who==='一个人'&&t.偏好.includes('一个人')?100:0)+(hit?hit*10-(ps.length-hit):0)+subHit(t).length*8+paceScore(t)+(t.时段==='半天'?(sh?200:-50):0)};
 function pickTheme(z,pn,sh){let best=0,bs=-Infinity;
-  z.主题.forEach((t,i)=>{if(t.时段==='晚上')return;if(pn===undefined?t.默认===false:(t.片||'')!==pn)return;const ps=t.偏好.filter(p=>p!=='一个人'),hit=ps.filter(p=>trip.prefs.has(p)).length;
-    const s=(trip.who==='一个人'&&t.偏好.includes('一个人')?100:0)+(hit?hit*10-(ps.length-hit):0)+subHit(t).length*8+paceScore(t)+(t.时段==='半天'?(sh?200:-50):0);if(s>bs){bs=s;best=i}});return best}
+  z.主题.forEach((t,i)=>{if(t.时段==='晚上')return;if(pn===undefined?t.默认===false:(t.片||'')!==pn)return;const s=themeScore(t,sh);if(s>bs){bs=s;best=i}});return best}
 function replan(){
   let order=OV.街区.filter(z=>z.有数据).map((z,i)=>({z,s:zScore(z),i})).sort((a,b)=>b.s-a.s||b.z.卡数-a.z.卡数||a.i-b.i).map(o=>o.z);
   if(trip.first){const f=order.find(z=>z.slug===trip.first);order=[f,...order.filter(z=>z!==f)]}
@@ -708,21 +709,31 @@ function nightOpts(d){const o=OV.起点[d.slug],r=s=>s===d.slug?0:o&&OV.起点[s
    追星同款、已经合你喜好的饭不换；「换回原来的」一键撤掉。每天只算一次（d.lk 记下补了什么），用户去掉了不会再补回来。
    选了夜景：第一个不限结束时间的一天，晚上自动接上有夜景的那段。 */
 const okLike=p=>p.结论?verdict(p)?.v!==0:(p.本地?.分>=4&&p.本地.人>=30);
+const food=k=>SUBS.美食?.includes(k);
+/* 吃的小分支：换掉当天第一顿能换的饭，600 米内、评价够好，换上后不能让别的站排不进、不能等开门超过 30 分钟。换成了返回那家店 */
+function foodSwap(d,D,k){const cur=stopsOf(d,D),seen=new Set(cur.map(s=>s.店)),o=cur.find(s=>s.组==='吃饭'&&s._bi!=null&&!d.swaps[s._bi]&&!s.追星&&!(s.细||[]).some(x=>trip.subs.has(x)));if(!o)return null;
+  const O=ll(D,o),c=[...D.池,...D.发现].filter(p=>p.组==='吃饭'&&(p.细||[]).includes(k)&&okLike(p)&&!seen.has(p.店)).map(p=>({p,m:meters(O,ll(D,p))})).filter(x=>x.m<=600)
+    .sort((a,b)=>a.m-(a.p.本地?.分||4)*150-(a.p.结论?150:0)-(b.m-(b.p.本地?.分||4)*150-(b.p.结论?150:0))).slice(0,3);
+  for(const {p} of c){const before=dayTL(d,D).cut.length;d.swaps[o._bi]={...p,lk:k,lkFrom:nameOf(o)};
+    const tl=dayTL(d,D),x=tl.out.find(x=>x.s.店===p.店);if(tl.cut.length>before||!x||x.等>30){delete d.swaps[o._bi];continue}
+    return p}
+  return null}
 function likeAdd(d,D){
   if(d.lk||useMine(d)||d.custom||!trip.subs.size)return;d.lk=[];
+  /* 吃的小分支在自动挑的走法里放不下（如弘大「从披萨吃到烤肉」，附近酱蟹店 16:00 才开）：在同一片、同为整天或半天的走法里，
+     按原来的挑法得分 + 能放下几个吃的小分支 × 30 重挑。用户自己点的走法（d.pick）和朋友分享来的不换 */
+  if(!d.pick){const z0=zone(d.slug),t0=z0.主题[d.ti]||{},fs=[...trip.subs].filter(k=>food(k)&&(z0.细?.[k]||0)>0);
+    if(fs.length){const fit=i=>{const x={...d,ti:i,swaps:{}};return fs.filter(k=>stopsOf(x,D).some(s=>(s.细||[]).includes(k))||foodSwap(x,D,k)).length};
+      if(fit(d.ti)<fs.length){let best=d.ti,bs=-Infinity;
+        z0.主题.forEach((t,i)=>{if(t.时段==='晚上'||t.时段!==t0.时段||(t.片||'')!==(t0.片||'')||(!t0.片&&t.默认===false))return;const s=themeScore(t)+fit(i)*30;if(s>bs){bs=s;best=i}});
+        if(best!==d.ti){d.ti=best;d.swaps={}}}}}
   const z=zone(d.slug),st=stopsOf(d,D),has=new Set(st.flatMap(s=>s.细||[])),max=trip.pace==='特种兵'?2:1;
   const want=[...trip.subs].filter(k=>k!=='夜景'&&(z.细?.[k]||0)>0&&!has.has(k)).sort((a,b)=>z.细[b]-z.细[a]);
   const pts=[stOf(D)?[stOf(D)[1],stOf(D)[2]]:null,...st.map(s=>ll(D,s))].filter(Boolean);
   const cost=P=>Math.min(...pts.map((a,i)=>{const b=pts[i+1];return meters(a,P)+(b?meters(P,b)-meters(a,b):0)}));
-  let n=0;const food=k=>SUBS.美食?.includes(k);
+  let n=0;
   for(const k of want){const idol=SUBS.追星?.includes(k),seen=new Set(stopsOf(d,D).map(s=>s.店));
-    if(food(k)){const cur=stopsOf(d,D),o=cur.find(s=>s.组==='吃饭'&&s._bi!=null&&!d.swaps[s._bi]&&!s.追星&&!(s.细||[]).some(x=>trip.subs.has(x)));if(!o)continue;
-      const O=ll(D,o),c=[...D.池,...D.发现].filter(p=>p.组==='吃饭'&&(p.细||[]).includes(k)&&okLike(p)&&!seen.has(p.店)).map(p=>({p,m:meters(O,ll(D,p))})).filter(x=>x.m<=600)
-        .sort((a,b)=>a.m-(a.p.本地?.分||4)*150-(a.p.结论?150:0)-(b.m-(b.p.本地?.分||4)*150-(b.p.结论?150:0))).slice(0,3);
-      for(const {p} of c){const before=dayTL(d,D).cut.length;d.swaps[o._bi]={...p,lk:k,lkFrom:nameOf(o)};
-        const tl=dayTL(d,D),x=tl.out.find(x=>x.s.店===p.店);if(tl.cut.length>before||!x||x.等>30){delete d.swaps[o._bi];continue}
-        d.lk.push(k);track('like_add',{细:k,来源:p.结论?'池':'发现',换:1});break}
-      continue}
+    if(food(k)){const p=foodSwap(d,D,k);if(p){d.lk.push(k);track('like_add',{细:k,来源:p.结论?'池':'发现',换:1})}continue}
     if(n>=max)continue;
     const pool=idol?OV.追星.filter(e=>e.街区===d.slug&&e.坐标&&(e.团体表||[]).includes(k)).map(e=>e.店卡&&D.池.find(p=>p.店===e.店卡)||idolSpots(d.slug,D).find(x=>x.追星===e)).filter(Boolean)
       :[...D.池,...D.发现].filter(p=>(p.细||[]).includes(k)&&okLike(p));
@@ -1139,9 +1150,9 @@ $('#dayTabs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;trip
 $('#dayBody').onclick=e=>{const s=e.target.closest('[data-s]'),t=e.target.closest('[data-t]'),bk=e.target.closest('[data-book]');
   if(bk)track('book_click',{类型:'酒店',街区:bk.dataset.book,天:trip.days.length,渠道:bk.dataset.ch});
   if(s)openStop(+s.dataset.s);
-  if(t){track('theme');const d=trip.days[trip.cur];d.ti=+t.dataset.t;d.swaps={};d.lk=undefined;d.custom=null;d.ride=15;d.undo=null;if(d.mine)d.useMine=false;renderTrip()}
+  if(t){track('theme');const d=trip.days[trip.cur];d.ti=+t.dataset.t;d.pick=1;d.swaps={};d.lk=undefined;d.custom=null;d.ride=15;d.undo=null;if(d.mine)d.useMine=false;renderTrip()}
   const pn=e.target.closest('[data-pian]');
-  if(pn){const d=trip.days[trip.cur],z=zone(d.slug),ti=pickTheme(z,pn.dataset.pian);if(ti!==d.ti||d.custom||useMine(d)){track('theme',{片:pn.dataset.pian||z.核心名});d.ti=ti;d.swaps={};d.lk=undefined;d.custom=null;d.ride=15;d.undo=null;if(d.mine)d.useMine=false;renderTrip()}}
+  if(pn){const d=trip.days[trip.cur],z=zone(d.slug),ti=pickTheme(z,pn.dataset.pian);if(ti!==d.ti||d.custom||useMine(d)){track('theme',{片:pn.dataset.pian||z.核心名});d.ti=ti;delete d.pick;d.swaps={};d.lk=undefined;d.custom=null;d.ride=15;d.undo=null;if(d.mine)d.useMine=false;renderTrip()}}
   if(e.target.closest('[data-mine]')){track('theme',{攻略:1});const d=trip.days[trip.cur];d.useMine=true;d.custom=null;d.ride=15;d.undo=null;renderTrip()}
   const nb=e.target.closest('[data-night]');
   if(nb){const d=trip.days[trip.cur],[ns,ni]=nb.dataset.night.split('|');if(!(d.night&&d.night.slug===ns&&d.night.ti===+ni)){d.night={slug:ns,ti:+ni,swaps:{}};track('night_add',{街区:ns,走法:zone(ns).主题[+ni].名,同区:ns===d.slug?1:0});renderTrip()}}
@@ -1155,7 +1166,7 @@ $('#dayBody').onchange=e=>{if(e.target.id==='swapZone'&&e.target.value){track('z
     track('day_time',{开始:d.start?hm(d.start):'',结束:d.end?hm(d.end):''});
     const sh=shortDay(d),ot=z.主题[d.ti]||{};
     if(!d.custom&&!useMine(d)&&(ot.时段==='半天')!==sh){const ti=pickTheme(z,ot.片||undefined,sh),nt=z.主题[ti];
-      if(ti!==d.ti&&(nt.时段==='半天')===sh){d.ti=ti;d.swaps={};toast(sh?`时间不长，换成了「${nt.标题||nt.名}」`:`时间够了，换回整天的「${nt.标题||nt.名}」`)}}
+      if(ti!==d.ti&&(nt.时段==='半天')===sh){d.ti=ti;d.swaps={};d.lk=undefined;delete d.pick;toast(sh?`时间不长，换成了「${nt.标题||nt.名}」`:`时间够了，换回整天的「${nt.标题||nt.名}」`)}}
     renderTrip()}};
 $('#backHome').onclick=()=>go('home');
 $('#share').onclick=async()=>{track('share');

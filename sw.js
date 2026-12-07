@@ -3,7 +3,7 @@
    页面：网络优先，3 秒没回应先给缓存（地铁里信号弱，不让人干等）。
    map/（瓦片、字体、图标、街区照片）和 MapLibre 脚本：缓存优先，看过的范围断网也能看。
    deck/（街区数据）：先给缓存、后台再拉新的存起来，断网秒开，联网后下次打开就是新数据（页面本身另有 localStorage 兜底）。 */
-const PAGE = 'sd-page-c6f1e6c1df', MAP = 'sd-map-74b3c7180b', DECK = 'sd-deck', KEEP = [PAGE, MAP, DECK];
+const PAGE = 'sd-page-4963405ba9', MAP = 'sd-map-74b3c7180b', DECK = 'sd-deck', KEEP = [PAGE, MAP, DECK];
 const SCOPE = self.registration.scope;
 
 self.addEventListener('install', e => {
