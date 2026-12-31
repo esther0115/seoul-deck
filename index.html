@@ -454,13 +454,12 @@ details.menu li .p{font-size:14px;color:var(--ink2);font-variant-numeric:tabular
   <header class="top"><span class="brand"><i><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></i>首尔几日</span><span class="sp"></span></header>
   <div class="hero">
     <h1>把收藏的首尔攻略，排成能直接走的几天</h1>
-    <p class="sub">贴一篇小红书或公众号攻略，文字、截图都行，AI 认出里面的店，按街区排进每一天：同一天的店都在走路能到的范围里。</p>
+    <p class="sub" id="impSub">贴一篇小红书或公众号攻略，文字、截图都行，AI 认出里面的店，按街区排进每一天：同一天的店都在走路能到的范围里。</p>
     <div class="paste">
       <textarea id="impText" maxlength="20000" placeholder="把攻略文字粘贴到这里，图片笔记就加截图&#10;例如：圣水一日｜Cafe Onion → Matin Kim → 首尔林……"></textarea>
       <div class="shots" id="shots" hidden></div>
       <div class="row"><button class="btn sec" id="impPic" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>加截图</button><input type="file" id="impFile" accept="image/*" multiple hidden><span class="hint" id="impHint"></span><button class="btn pri" id="impGo" type="button" disabled>帮我排</button></div>
     </div>
-    <div class="notice" id="noAI" hidden></div>
     <div class="alt"><button class="textbtn" type="button" id="quick">没有攻略？直接帮我排 <span id="quickN">3</span> 天<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
   </div>
   <button class="resume" type="button" id="resume" hidden></button>
@@ -979,7 +978,7 @@ $('#impText').oninput=impReady;
 $('#impPic').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=e=>{addShots(e.target.files);e.target.value=''};
 $('#shots').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const[s]=shots.splice(+b.dataset.rm,1);URL.revokeObjectURL(s.url);drawShots()};
-$('#impText').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.some(f=>/^image\//.test(f.type))){e.preventDefault();addShots(fs)}});
+$('#impText').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(hasAI()&&fs.some(f=>/^image\//.test(f.type))){e.preventDefault();addShots(fs)}});
 {const P=$('.paste');P.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();P.classList.add('drop')}});
   P.addEventListener('dragleave',()=>P.classList.remove('drop'));
   P.addEventListener('drop',e=>{P.classList.remove('drop');if(e.dataTransfer.files.length){e.preventDefault();addShots(e.dataTransfer.files)}})}
@@ -1014,6 +1013,12 @@ async function aiUse(k){if(hasClaude())return window.claude.use(k);return k==='s
 function evSend(doc){if(!viaWeb())return;try{fetch(AI_URL+'/ev',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(doc),keepalive:true}).catch(()=>{})}catch(_){}}
 
 const hasAI=()=>hasClaude()||!!AI_URL;
+/* 没有 AI 的打开方式（网页版，12-31）：读攻略改成按店名找，读不了截图，首页的话和按钮跟着换；有 AI 时是模板里原来的样子 */
+const AI_HOME={sub:$('#impSub').textContent,ph:$('#impText').placeholder};
+function homeAI(){const a=hasAI();$('#impPic').hidden=!a;
+  $('#impSub').textContent=a?AI_HOME.sub:'把小红书或公众号攻略的文字贴进来，按店名找出里面的店，勾上想去的，就按街区排进每一天：同一天的店都在走路能到的范围里。';
+  $('#impText').placeholder=a?AI_HOME.ph:AI_HOME.ph.replace('，图片笔记就加截图','')}
+homeAI();addEventListener('load',homeAI);
 /* AI 用不了时说清原因。use('sample') 为空时分不清是没允许还是这次打开方式里没有，问一下权限状态 */
 async function aiErr(e,what){const c=e&&e.code;
   if(c==='images_unavailable'||c==='no_images')return{t:'这次打开方式里，AI 还看不了图片。可以先把攻略文字复制进来；用自己的 Claude 账号在网页或应用里打开就能读截图。'};
@@ -1030,10 +1035,7 @@ async function aiErr(e,what){const c=e&&e.code;
 const aiErrHTML=r=>`${esc(r.t)}${r.perm?'<button class="btn sec" type="button" data-perm>打开权限设置</button>':r.retry?'<button class="btn sec" type="button" data-retry>再试一次</button>':''}`;
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-perm]'))return;
   try{const pm=await aiUse('permissions');if(!pm)throw 0;await pm.manage()}catch(_){toast('点页面最上面标题旁的菜单，在权限里打开')}});
-$('#impGo').onclick=()=>{
-  if(!hasAI()){const n=$('#noAI');n.hidden=false;
-    n.innerHTML='网页版还没接上 AI，读攻略这一步现在要在 Claude 版里用：<a href="https://claude.ai/artifact/3wojQn5HkEuUWLcQZrd672" target="_blank" rel="noopener">用我的 Claude 账号打开</a>。也可以先点下面「直接帮我排」看看排出来的样子。';return}
-  askImport()};
+$('#impGo').onclick=()=>askImport();
 $('#quick').onclick=$('#planGo').onclick=()=>{trip.first=null;replan();track('plan_create',{来源:'直接排',天:trip.days.length,同行:trip.who,喜好:trip.prefs.size,细分:trip.subs.size,节奏:trip.pace});go('trip')};
 
 /* 街区详情：弹层里看照片、适合谁、有哪几套走法 */
@@ -1591,6 +1593,62 @@ function matchKakao(没有,idx,ov){
   return{hit,left};
 }
 /*IMPORT_LOGIC_END*/
+/* 不用 AI 的认店（12-31）：网页版没有 AI 时，拿店卡目录里的名字去攻略原文里找。
+   输出和模型的回答同一格式，后面照走 applyImport（分店核对、去重都在那边）；多给一个「句」，是店名前后的原文，给用户判断用。
+   只对店名分不清「推荐去」和「顺口提到」，所以页面上一律不默认勾选。
+   规则在导入评测集第 1–20 题上调好后锁定，第 21–40 题只算过一次：标准答案里的店列出 100/106，列出的 158 家里对 100 家，
+   去掉只来自本篇的别名再算是 89/106。做进页面时关键词命中的店改成照样列出、只加提醒，第 14、32 题因此各多一条（三家分店选一家），
+   页面上的数是 101/106、列出 161 家，去别名 90/106。改这里的规则后要重算（tools/导入评测_店名.py）。
+   随后在页面上试出三处问题（首尔林没找到、「路过」被当成路名、「维也纳咖啡」被当成同名店），锁定后改的，改后的数见 PRD 7.6。
+   由 tools/build_deck.py 塞进新页面（模板里 RULE_IMPORT 占位处）。 */
+function 店名认店(text,ov,idx){
+  /* 连锁或通用词：Kakao 地图上还有别的店也叫这个名字，攻略没写分店时提醒用户 */
+  const 平=s=>String(s).toLowerCase().replace(/[\s·・\-_()（）&'.]/g,'');
+  const 店名=[...new Map(idx.map(e=>[e[0]+e[3],平(e[0])])).values()];
+  const memo=new Map();const 几家=w=>{w=平(w);if(w.length<2)return 0;if(!memo.has(w))memo.set(w,店名.filter(n=>n.includes(w)).length);return memo.get(w)};
+  const 地词=Object.values(ov.地区词).flat(2).map(s=>s.toLowerCase());
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+  const 类=/^(咖啡|咖啡店|咖啡厅|面包|面包店|烤肉|烤肉店|甜品|饭店|餐厅|食堂|相馆|自拍照相馆|旗舰店|本店|总店|分店|香氛|香氛旗舰店|官方周边店|同款|防弹同款|市场|公园|美术馆|博物馆|百货|免税店|汤饭|参鸡汤|炸鸡|猪蹄|cafe|coffee|bakery|store|flagship|seoul|korea|首尔|韩国|서울|카페|본점|플래그십스토어|플래그십)$/;
+  const 去店=s=>norm(s).replace(new RegExp('('+地词.map(esc).join('|')+')','g'),' ').replace(/(旗舰店|本店|总店|分店|直营店|본점|직영점|플래그십스토어|店|점|洞|동)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+  const 够长=s=>/[\u4e00-\u9fff]/.test(s)?s.replace(/[^\u4e00-\u9fff]/g,'').length>=3||/[a-z]{4}/.test(s):/[가-힣]/.test(s)?s.replace(/[^가-힣]/g,'').length>=3:s.replace(/[^a-z0-9]/g,'').length>=4;
+  const dict=new Map();const add=(w,c,强,破)=>{w=norm(w);if(!破&&(!够长(w)||类.test(w)||地词.includes(w)))return;const m=dict.get(w)||new Map();m.set(c.编号,Math.max(m.get(c.编号)||0,强));dict.set(w,m)};
+  for(const c of ov.目录)for(const n of [c.名,c.韩文名,...(c.别名||[])]){
+    if(/对面|旁边|附近|隔壁/.test(n))continue;
+    const b=去店(n);if(!b){if((n===c.名||/景点|公园/.test(c.品类))&&!/店$/.test(n))add(n,c,1,1);continue}   /* 名字本身就是地名的景点，如景福宫、首尔林 */
+    add(n,c,2,/^[a-z]{3}$/i.test(n));add(b,c,1);
+    String(n).split(/[()（）]/).forEach((p,i)=>{if(!去店(p))return;add(p,c,i?1:2);add(去店(p),c,i||norm(p)!==去店(p)?1:2)});
+    for(const p of b.match(/[a-z0-9&'.\- ]+|[\u4e00-\u9fff]+|[가-힣 ]+/g)||[])add(p,c,1)}
+  const T=text.toLowerCase().replace(/[’‘]/g,"'");const hits=[];
+  for(const [w,m] of dict){let re=w.split(' ').map(esc).join('[ \\t]*');if(/^[a-z0-9]/.test(w))re='(?<![a-z0-9])'+re;if(/[a-z0-9]$/.test(w))re+='(?![a-z0-9])';
+    for(const h of T.matchAll(new RegExp(re,'g')))hits.push({i:h.index,e:h.index+h[0].length,w,m})}
+  hits.sort((a,b)=>(b.e-b.i)-(a.e-a.i));const used=[];
+  for(const h of hits)if(!used.some(u=>h.i<u.e&&u.i<h.e))used.push(h);
+  used.sort((a,b)=>a.i-b.i);
+  const 组=s=>Object.keys(ov.地区词).flatMap(k=>ov.地区词[k].flatMap((g,i)=>g.filter(x=>s.includes(x)).map(x=>x)));
+  const 总=new Map();
+  for(const h of used){
+    const 后=T.slice(h.e,h.e+14).split('\n')[0],前=T.slice(Math.max(0,h.i-8),h.i).split('\n').pop();
+    if(/^\s*(博物馆|美术馆|站|地铁|app|线上|官网|路(?![口过上线边])|大学|酒店|机场|现代美术|附近|旁边|对面|隔壁|方向)/.test(后))continue;
+    const ls=T.lastIndexOf('\n',h.i-1)+1,le=(T.indexOf('\n',h.e)+1||T.length+1)-1,句=T.slice(Math.max(ls,h.i-40),Math.min(le,h.e+50));
+    const 近=后.split(/[,，。；;、/|➡→]/)[0],分=组(近)[0]||组(前.split(/[,，。；;、/|➡→]/).pop())[0]||'';
+    /* 关键词判断不出是在说哪家店，所以只提醒，不替作者下结论 */
+    const 提醒=/不推荐|踩雷|避雷|难吃|不值得|别去|不用去/.test(句)?'这句附近有「不推荐」「踩雷」这类话，看一眼原文再勾':/快闪|限时|生日咖啡|pop ?-?up/.test(句)?'这句附近提到快闪或限时，出发前查一下还在不在':'';
+    const a=Math.max(ls,h.i-18),b=Math.min(le,h.e+24);
+    const k=[...h.m.keys()].sort().join(),o=总.get(k);
+    if(o){if(分&&!o.分店)o.分店=分;continue}
+    总.set(k,{原文:text.slice(h.i,h.e),ids:[...h.m.keys()],强:Math.max(...h.m.values()),分店:分,提醒,句:[(a>ls?'…':'')+text.slice(a,h.i),text.slice(h.i,h.e),text.slice(h.e,b)+(b<le?'…':'')]});
+  }
+  const by=new Map(ov.目录.map(c=>[c.编号,c])),out=[];
+  const 连锁=c=>{const b=去店(c.韩文名||''),f=b.split(' ')[0];return 几家(b)>=2||平(f).length>=3&&几家(f)>=2};
+  for(const x of 总.values()){let ids=x.ids;
+    if(ids.length>1&&x.强===1)continue;   /* 只是名字的一截、又有几家店都带：是通用词（如「维也纳咖啡」），不是同名店 */
+    if(ids.length>1&&x.分店){const f=ids.filter(id=>{const c=by.get(id);return norm([c.街区,c.名,c.韩文名,...c.别名].join(' ')).includes(x.分店)});if(f.length)ids=f}
+    out.push({原文:x.原文,编号:ids.length===1?ids[0]:'',候选:ids.length>1?ids:[],分店:x.分店,类型:'地点',态度:'推荐',把握:!x.提醒&&x.强===2&&(x.分店||!(ids.length===1&&连锁(by.get(ids[0])))&&几家(x.原文)<2)?'高':'低',说明:x.提醒?x.提醒:x.强===2?'这个牌子不止一家店，攻略没写是哪一家':'名字只对上一部分，看看是不是这一家',韩文名:'',句:x.句})}
+  return {地点:out};
+}
+/*RULE_IMPORT_END*/
+
 /* 截图导入第一步：AI 只把图上的字抄下来，抄出来的字给用户看、再走上面原样的认店和核对（12-03 夜；tools/截图导入评测.py 从这里取提示词） */
 /*OCR_PROMPT_START*/
 const OCR_PROMPT=n=>`下面是 ${n} 张图片，是用户截下来的一篇首尔旅行攻略，多半是小红书笔记里的图：文字卡片、带说明文字的照片、地图或菜单截图。
@@ -1610,10 +1668,10 @@ async function kakaoIdx(){if(kIdx)return kIdx;const r=await fetch('deck/kakao_in
 const shopBy=(D,k)=>{D._a||(D._a=new Map([...(D.发现||[]),...D.池].map(p=>[p.店,p])));return D._a.get(k)};
 let imp={busy:false,items:[],D:{}};
 async function askImport(){
-  const text=$('#impText').value.trim(),files=shots.map(s=>s.file);if(text.length<10&&!files.length)return;
-  imp={busy:true,items:[],D:{},err:'',nImg:files.length,ocr:'',step:files.length?'看':'读'};go('imp');
-  const t0=Date.now();let code='';track('import_start',{字:text.length,图:files.length});
-  try{const sample=await aiUse('sample');if(!sample)throw{code:'no_sample'};
+  const text=$('#impText').value.trim(),rule=!hasAI(),files=rule?[]:shots.map(s=>s.file);if(text.length<10&&!files.length)return;
+  imp={busy:true,rule,items:[],D:{},err:'',nImg:files.length,ocr:'',step:files.length?'看':'读'};go('imp');
+  const t0=Date.now();let code='';track('import_start',{字:text.length,图:files.length,...(rule?{方式:'店名'}:{})});
+  try{const sample=rule?null:await aiUse('sample');if(!rule&&!sample)throw{code:'no_sample'};
     if(files.length){const L=(await sample.limits()).images;if(!L)throw{code:'no_images'};
       const{tiles,tag,bad}=await toTiles(files),per=Math.max(1,L.maxCount||10),parts=[];imp.bad=bad;
       if(tiles.some(b=>!b))throw{code:'image_rejected'};if(!tiles.length)throw{code:'image_rejected'};
@@ -1621,18 +1679,22 @@ async function askImport(){
       for(let i=0;i<tiles.length;i+=per){const ch=tiles.slice(i,i+per),o=await sample(OCR_PROMPT(ch.length),{images:ch,cache:false});
         parts.push(o.text.trim().replace(/【图(\d+)】/g,(m,n)=>`【${tag[+n-1+i]||'图'+(+n+i)}】`).split('\n').filter(s=>!/^【[^】]+】\s*没有文字\s*$/.test(s)).join('\n'))}
       imp.ocr=parts.join('\n');imp.step='读';if(view.name==='imp')renderImp()}
-    const all=[text,imp.ocr].filter(Boolean).join('\n\n');imp.cut=all.length>8000;
-    const T=all.slice(0,8000),r=applyImport(await sample.json(buildImportPrompt(T,OV),{cache:false}),OV,T);r.kakao=[];
+    const all=[text,imp.ocr].filter(Boolean).join('\n\n');imp.cut=!rule&&all.length>8000;
+    const T=rule?all:all.slice(0,8000);let ans;
+    if(rule){let ix=[];try{ix=await kakaoIdx()}catch(e){}ans=店名认店(T,OV,ix)}else ans=await sample.json(buildImportPrompt(T,OV),{cache:false});
+    const r=applyImport(ans,OV,T);r.kakao=[];
+    if(rule){r.确认=[...r.加.map(x=>({原文:x.原文,cs:[x.c],理由:''})),...r.确认];r.加=[]}   /* 按店名找的一律不自动加 */
+    const 句=new Map(rule?ans.地点.map(x=>[x.原文,x.句]):[]);
     if(r.没有.some(x=>x.韩文名)){try{const m=matchKakao(r.没有,await kakaoIdx(),OV);r.kakao=m.hit;r.没有=m.left}catch(e){}}
     const cat=c=>({slug:c.slug,店:c.店,名:c.名,韩文名:c.韩文名,品类:c.品类});
     imp.res=r;imp.items=[
       ...r.加.map(x=>({原文:x.原文,cs:[cat(x.c)],pick:0,on:true})),
-      ...r.确认.map(x=>({原文:x.原文,cs:x.cs.map(cat),pick:0,on:false,why:x.理由})),
+      ...r.确认.map(x=>({原文:x.原文,cs:x.cs.map(cat),pick:0,on:false,why:x.理由,句:句.get(x.原文)})),
       ...r.kakao.map(x=>({原文:x.原文,cs:x.cs.map(c=>({slug:c.slug,店:c.店,韩文名:c.店,品类:c.品类,地址:c.地址})),pick:0,on:false,why:'Kakao 地图上找到的同名店，我们还没有去过的人的分享，看地址对不对再勾'}))];
     await Promise.all([...new Set(imp.items.flatMap(it=>it.cs.map(c=>c.slug)))].map(async s=>{try{imp.D[s]=await loadDeck(s)}catch(e){}}));
   }catch(e){code=e&&e.code||'其他';imp.err=await aiErr(e,'读成')}
-  {const r=imp.res,ms=Date.now()-t0;track('import_done',imp.err?{ok:0,ms,图:files.length,错:code}
-    :{ok:1,ms,图:files.length,自动加:r.加.length,待确认:r.确认.length,kakao:r.kakao.length,没有:r.没有.length,活动:r.活动.length,不推荐:r.不推荐.length,原文找不到:r.找不到.length})}
+  {const r=imp.res,ms=Date.now()-t0;track('import_done',imp.err?{ok:0,ms,图:files.length,错:code,...(rule?{方式:'店名'}:{})}
+    :{ok:1,ms,图:files.length,自动加:r.加.length,待确认:r.确认.length,kakao:r.kakao.length,没有:r.没有.length,活动:r.活动.length,不推荐:r.不推荐.length,原文找不到:r.找不到.length,...(rule?{方式:'店名'}:{})})}
   imp.busy=false;if(view.name==='imp')renderImp()}
 /* 截图上读出的字放在结果最后，收起来；读错了可以带回首页改，改完按文字重排 */
 const ocrBox=()=>imp.ocr?`<details class="iocr"><summary>${ic('image')}从 ${imp.nImg} 张截图里读出的文字</summary><pre>${esc(imp.ocr)}</pre><div class="row"><span>${imp.bad?`有 ${imp.bad} 张图打不开，没读。`:''}店名读错了，可以改好再排一次。</span><button class="btn sec" type="button" data-ocr-edit>改文字</button></div></details>`:'';
@@ -1646,22 +1708,24 @@ const 搜=s=>`<a href="https://map.kakao.com/?q=${encodeURIComponent(s)}" target
 function impPicked(){const by={};for(const it of imp.items)if(it.on){const c=it.cs[it.pick],L=by[c.slug]||(by[c.slug]=[]);if(!L.includes(c.店))L.push(c.店)}return by}
 function renderImp(){
   const B=$('#impBody');
-  if(imp.busy){B.innerHTML=`<div class="iwait"><p>${imp.step==='看'?`AI 正在看这 ${imp.nImg} 张截图，把上面的字抄下来，图多的话要一分钟左右。`:imp.nImg?`截图上的字读完了，正在认出里面的店和景点。`:'AI 正在读这篇攻略，认出里面的店和景点，地点多的话要半分钟左右。'}</p><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;dock('');mapHome();return}
+  if(imp.busy){B.innerHTML=`<div class="iwait"><p>${imp.step==='看'?`AI 正在看这 ${imp.nImg} 张截图，把上面的字抄下来，图多的话要一分钟左右。`:imp.nImg?`截图上的字读完了，正在认出里面的店和景点。`:imp.rule?'正在按店名找这篇攻略里的店。':'AI 正在读这篇攻略，认出里面的店和景点，地点多的话要半分钟左右。'}</p><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;dock('');mapHome();return}
   if(imp.err){B.innerHTML=`<div class="err" style="margin-top:16px">${aiErrHTML(imp.err)}</div>`;const rb=B.querySelector('[data-retry]');if(rb)rb.onclick=askImport;dock('');mapHome();return}
   const r=imp.res,its=imp.items,K=r.kakao.length,sure=r.加.length,ask=its.length-sure,more=r.没有.length;
-  if(!its.length&&!more&&!r.活动.length&&!r.不推荐.length){B.innerHTML='<p class="isum">这篇里没找到具体的店或景点。换一篇写了店名的攻略试试，或者回首页让我直接帮你排。</p>'+ocrBox();bindOcr(B);dock('');mapHome();return}
+  if(!its.length&&!more&&!r.活动.length&&!r.不推荐.length){B.innerHTML=`<p class="isum">${imp.rule?'这篇里没找到我们有店卡的店。网页版是按店名找的，没有用 AI：没写店名，或者店名写得不一样，就找不到。换一篇试试':'这篇里没找到具体的店或景点。换一篇写了店名的攻略试试'}，或者回首页让我直接帮你排。</p>`+ocrBox();bindOcr(B);dock('');mapHome();return}
   const row=(it,i)=>{const c=it.cs[it.pick],[nm,ko]=impName(c),p=impShop(c);
     return `<label class="irow" data-row="${i}"><input type="checkbox" data-it="${i}" ${it.on?'checked':''}><span>
       <div class="nm">${esc(nm)}</div>${ko?`<div class="ko">${esc(ko)}</div>`:''}
       ${p&&vbHTML(p)?`<div style="margin-top:4px">${vbHTML(p)}</div>`:''}
       ${it.cs.length>1?`<select data-pk="${i}" aria-label="选是哪一家">${it.cs.map((x,j)=>`<option value="${j}" ${j===it.pick?'selected':''}>${esc(zone(x.slug).名)} · ${esc(impName(x)[0])}</option>`).join('')}</select>`:''}
-      <div class="src">攻略里写的是「${esc(it.原文)}」${c.地址&&!p?` · ${esc(c.地址)}`:''}</div>
+      <div class="src">${it.句?`攻略原句「${esc(it.句[0])}<b>${esc(it.句[1])}</b>${esc(it.句[2])}」`:`攻略里写的是「${esc(it.原文)}」`}${c.地址&&!p?` · ${esc(c.地址)}`:''}</div>
       ${it.why?`<div class="why">${esc(it.why)}</div>`:''}</span></label>`};
   const by=impPicked(),order=OV.街区.map(z=>z.slug);
+  if(imp.rule){const n=s=>its.filter(it=>it.cs.length===1&&it.cs[0].slug===s).length;order.sort((a,b)=>n(b)-n(a))}   /* 按店名找的没有把握高低，店多的街区放前面 */
   const single=order.map(s=>[s,its.map((it,i)=>[it,i]).filter(([it])=>it.cs.length===1&&it.cs[0].slug===s)]).filter(([,L])=>L.length);
   const multi=its.map((it,i)=>[it,i]).filter(([it])=>it.cs.length>1);
   B.innerHTML=`
-    <p class="isum">从这篇攻略里认出 <b>${its.length+more}</b> 个地点：${[sure?`${sure} 家能直接排进行程`:'',ask?`${ask} 家要你看一眼再勾`:'',more?`${more} 家我们还没有`:''].filter(Boolean).join('，')}。同一个街区的店排在同一天，走路就能到。</p>
+    ${imp.rule?`<p class="isum">在这篇攻略里找到 <b>${its.length}</b> 家可能要去的店，勾上你想去的。同一个街区的店排在同一天，走路就能到。</p>
+    <p class="inote">网页版是按店名找的，没有用 AI：攻略只是顺口提到的店也会列出来，我们没有店卡的店找不到。</p>`:`<p class="isum">从这篇攻略里认出 <b>${its.length+more}</b> 个地点：${[sure?`${sure} 家能直接排进行程`:'',ask?`${ask} 家要你看一眼再勾`:'',more?`${more} 家我们还没有`:''].filter(Boolean).join('，')}。同一个街区的店排在同一天，走路就能到。</p>`}
     ${imp.cut?'<p class="inote">攻略太长，只读了前 8000 字。</p>':''}
     ${single.map(([s,L])=>{const z=zone(s),ph=photo(s),n=(by[s]||[]).length;return `<section class="ig"><header><span class="th" style="${ph?`background-image:url('${esc(ph.src)}')`:''}"></span><div><h3>${esc(z.名)}</h3><small>${n?`勾了 ${n} 家，排成一天`:'还没勾'} · ${esc(z.一句话.split(/[：，。]/)[0])}</small></div></header>${L.map(([it,i])=>row(it,i)).join('')}</section>`}).join('')}
     ${multi.length?`<section class="ig"><header><div><h3>有几家同名的，选一家</h3><small>攻略里没写是哪一家分店</small></div></header>${multi.map(([it,i])=>row(it,i)).join('')}</section>`:''}
@@ -1697,7 +1761,7 @@ function impToTrip(){
   const n=Math.max(trip.n,gs.length),cnt=Object.values(by).reduce((a,L)=>a+L.length,0);
   trip.days=[...gs.map(s=>({slug:s,ti:pickTheme(zone(s)),swaps:{},mine:by[s]})),...rest.slice(0,n-gs.length).map(z=>({slug:z.slug,ti:pickTheme(z),swaps:{}}))];trip.cur=0;
   {const r=imp.res,a=r.加.length,b=r.确认.length,L=imp.items,on=(i,j)=>L.slice(i,j).filter(x=>x.on).length;/* imp.items 按 自动加、待确认、Kakao 的顺序排 */
-    track('import_to_trip',{自动加:a,自动加留下:on(0,a),待确认:b,待确认勾上:on(a,a+b),kakao:L.length-a-b,kakao勾上:on(a+b,L.length),家:cnt,攻略天:gs.length});
+    track('import_to_trip',{自动加:a,自动加留下:on(0,a),待确认:b,待确认勾上:on(a,a+b),kakao:L.length-a-b,kakao勾上:on(a+b,L.length),家:cnt,攻略天:gs.length,...(imp.rule?{方式:'店名'}:{})});
     track('plan_create',{来源:'读攻略',天:trip.days.length,同行:trip.who,喜好:trip.prefs.size,细分:trip.subs.size,节奏:trip.pace})}
   go('trip');
   toast(gs.length>trip.n?`攻略里的店分在 ${gs.length} 个街区，排成了 ${gs.length} 天`:`攻略里的 ${cnt} 家排进了${gs.length>1?`前 ${gs.length} 天`:'第 1 天'}${n>gs.length?`，其余 ${n-gs.length} 天按你的喜好排`:''}`)}
@@ -1742,7 +1806,7 @@ async function openKb(){
   /* 北极星：同一次打开里，同一天的「到了，下一站」点了 2 次以上，算这一天真的照着走了 */
   const used=ss.reduce((a,s)=>{const c={};s.ev.filter(r=>r.e==='arrive').forEach(r=>c[r.d]=(c[r.d]||0)+1);return a+Object.values(c).filter(v=>v>=2).length},0);
   const F=[['打开',()=>true],['开始排',s=>has(s,'import_start')||has(s,'plan_create')],['排出行程',s=>has(s,'plan_create')],['看了行程',s=>has(s,'day_view')],['打开「今天」',s=>has(s,'today_open')],['照着走了',s=>{const c={};s.ev.filter(r=>r.e==='arrive').forEach(r=>c[r.d]=(c[r.d]||0)+1);return Object.values(c).some(v=>v>=2)}]].map(([k,f])=>[k,ss.filter(f).length]);
-  const I=all('import_done'),ok=I.filter(r=>r.ok),Tt=all('import_to_trip'),P=all('replan_done'),pr=k=>P.filter(r=>r.结果===k).length;
+  const AIr=r=>r.方式!=='店名',I=all('import_done').filter(AIr),ok=I.filter(r=>r.ok),Tt=all('import_to_trip').filter(AIr),P=all('replan_done'),pr=k=>P.filter(r=>r.结果===k).length;
   const errs=[...I.filter(r=>!r.ok),...P.filter(r=>r.结果==='出错')].reduce((m,r)=>(m[r.错]=(m[r.错]||0)+1,m),{});
   const c=e=>all(e).length,row=(k,v,sm)=>`<dt>${k}${sm?` <small>${sm}</small>`:''}</dt><dd>${v}</dd>`;
   const last=ss.flatMap(s=>s.ev.map(r=>({...r,at:(s.t0||0)+r.t}))).sort((a,b)=>b.at-a.at).slice(0,15);
@@ -1753,7 +1817,7 @@ async function openKb(){
     <p class="src">${cloud?`云端 ${cloud} 次打开（只记页面主人和编辑者的），加上这台浏览器里没传上去的 ${N-cloud} 次。`:`这台浏览器里的 ${N} 次打开。看分享链接的人点的只留在他自己的浏览器里。`}这里全是真实点击，目前都来自我自己的测试，不是用户数据。</p>
     <div class="ns"><b>${used}</b><small>北极星：照着走了的行程天数（同一天在「今天」里点了 2 次以上「到了，下一站」）</small></div>
     <h4>每次打开走到了哪一步</h4><div class="fun">${F.map(([k,v])=>`<div><span>${k}</span><span class="bar"><i style="width:${N?v/N*100:0}%"></i></span><span>${v}</span></div>`).join('')}</div>
-    <h4>读攻略</h4><dl>
+    <h4>读攻略（只算用 AI 读的）</h4><dl>
       ${row('读成',pc(ok.length,I.length))}${row('读完排进行程',pc(Tt.length,ok.length))}
       ${row('用时中位',`文字 ${med(ok.filter(r=>!r.图))} · 截图 ${med(ok.filter(r=>r.图))}`)}
       ${row('自动加的又被取消',pc(sum(Tt,'自动加')-sum(Tt,'自动加留下'),sum(Tt,'自动加')),'线上的错加，越低越好')}
