@@ -4,7 +4,6 @@
 <title>Seoul Deck 首尔几日</title>
 <!-- 地图库的样式表由生成脚本内联进来：Claude 版页面不能从外部加载样式表。字体用系统自带的（Pretendard 只能外链，12-03 发 Claude 版时去掉） -->
 <style>.maplibregl-map{font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:rgb(0 0 0/0)}.maplibregl-canvas{left:0;position:absolute;top:0}.maplibregl-map:fullscreen{height:100%;width:100%}.maplibregl-ctrl-group button.maplibregl-ctrl-compass{touch-action:none}.maplibregl-canvas-container.maplibregl-interactive,.maplibregl-ctrl-group button.maplibregl-ctrl-compass{cursor:grab;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-canvas-container.maplibregl-interactive.maplibregl-track-pointer{cursor:pointer}.maplibregl-canvas-container.maplibregl-interactive:active,.maplibregl-ctrl-group button.maplibregl-ctrl-compass:active{cursor:grabbing}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-canvas-container.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:pinch-zoom}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:none}.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right{pointer-events:none;position:absolute;z-index:2}.maplibregl-ctrl-top-left{left:0;top:0}.maplibregl-ctrl-top-right{right:0;top:0}.maplibregl-ctrl-bottom-left{bottom:0;left:0}.maplibregl-ctrl-bottom-right{bottom:0;right:0}.maplibregl-ctrl{clear:both;pointer-events:auto;transform:translate(0)}.maplibregl-ctrl-top-left .maplibregl-ctrl{float:left;margin:10px 0 0 10px}.maplibregl-ctrl-top-right .maplibregl-ctrl{float:right;margin:10px 10px 0 0}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{float:left;margin:0 0 10px 10px}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:right;margin:0 10px 10px 0}.maplibregl-ctrl-group{background:#fff;border-radius:4px}.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px rgba(0,0,0,.1)}@media (forced-colors:active){.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px ButtonText}}.maplibregl-ctrl-group button{background-color:transparent;border:0;box-sizing:border-box;cursor:pointer;display:block;height:29px;outline:none;padding:0;width:29px}.maplibregl-ctrl-group button+button{border-top:1px solid #ddd}.maplibregl-ctrl button .maplibregl-ctrl-icon{background-position:50%;background-repeat:no-repeat;display:block;height:100%;width:100%}@media (forced-colors:active){.maplibregl-ctrl-icon{background-color:transparent}.maplibregl-ctrl-group button+button{border-top:1px solid ButtonText}}.maplibregl-ctrl button::-moz-focus-inner{border:0;padding:0}.maplibregl-ctrl-attrib-button:focus,.maplibregl-ctrl-group button:focus{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl button:disabled{cursor:not-allowed}.maplibregl-ctrl button:disabled .maplibregl-ctrl-icon{opacity:.25}.maplibregl-ctrl button:not(:disabled):hover{background-color:rgb(0 0 0/5%)}.maplibregl-ctrl-group button:focus:focus-visible{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl-group button:focus:not(:focus-visible){box-shadow:none}.maplibregl-ctrl-group button:focus:first-child{border-radius:4px 4px 0 0}.maplibregl-ctrl-group button:focus:last-child{border-radius:0 0 4px 4px}.maplibregl-ctrl-group button:focus:only-child{border-radius:inherit}.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-terrain .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-terrain-enabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%2333b5e5' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23aaa' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e58978' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e54e33' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon{animation:maplibregl-spin 2s linear infinite}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23999' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e58978' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e54e33' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23666' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}}@keyframes maplibregl-spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}a.maplibregl-ctrl-logo{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;cursor:pointer;display:block;height:23px;margin:0 0 -4px -4px;overflow:hidden;width:88px}a.maplibregl-ctrl-logo.maplibregl-compact{width:14px}@media (forced-colors:active){a.maplibregl-ctrl-logo{background-color:transparent;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){a.maplibregl-ctrl-logo{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E")}}.maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:hsla(0,0%,100%,.5);margin:0;padding:0 5px}@media screen{.maplibregl-ctrl-attrib.maplibregl-compact{background-color:#fff;border-radius:12px;box-sizing:content-box;color:#000;margin:10px;min-height:20px;padding:2px 24px 2px 0;position:relative}.maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 28px 2px 8px;visibility:visible}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact-show,.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact-show{border-radius:12px;padding:2px 8px 2px 28px}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner{display:none}.maplibregl-ctrl-attrib-button{background-color:hsla(0,0%,100%,.5);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E");border:0;border-radius:12px;box-sizing:border-box;cursor:pointer;display:none;height:24px;outline:none;position:absolute;right:0;top:0;width:24px}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button{-webkit-appearance:none;-moz-appearance:none;appearance:none;list-style:none}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button::-webkit-details-marker{display:none}.maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-top-left .maplibregl-ctrl-attrib-button{left:0}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block}.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button{background-color:rgb(0 0 0/5%)}.maplibregl-ctrl-bottom-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;right:0}.maplibregl-ctrl-top-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{right:0;top:0}.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{left:0;top:0}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;left:0}}@media screen and (forced-colors:active){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23fff' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E")}}@media screen and (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E")}}.maplibregl-ctrl-attrib a{color:rgba(0,0,0,.75);text-decoration:none}.maplibregl-ctrl-attrib a:hover{color:inherit;text-decoration:underline}.maplibregl-attrib-empty{display:none}.maplibregl-ctrl-scale{background-color:hsla(0,0%,100%,.75);border:2px solid #333;border-top:#333;box-sizing:border-box;color:#333;font-size:10px;padding:0 5px}.maplibregl-popup{display:flex;left:0;pointer-events:none;position:absolute;top:0;will-change:transform}.maplibregl-popup-anchor-top,.maplibregl-popup-anchor-top-left,.maplibregl-popup-anchor-top-right{flex-direction:column}.maplibregl-popup-anchor-bottom,.maplibregl-popup-anchor-bottom-left,.maplibregl-popup-anchor-bottom-right{flex-direction:column-reverse}.maplibregl-popup-anchor-left{flex-direction:row}.maplibregl-popup-anchor-right{flex-direction:row-reverse}.maplibregl-popup-tip{border:10px solid transparent;height:0;width:0;z-index:1}.maplibregl-popup-anchor-top .maplibregl-popup-tip{align-self:center;border-bottom-color:#fff;border-top:none}.maplibregl-popup-anchor-top-left .maplibregl-popup-tip{align-self:flex-start;border-bottom-color:#fff;border-left:none;border-top:none}.maplibregl-popup-anchor-top-right .maplibregl-popup-tip{align-self:flex-end;border-bottom-color:#fff;border-right:none;border-top:none}.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{align-self:center;border-bottom:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{align-self:flex-start;border-bottom:none;border-left:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{align-self:flex-end;border-bottom:none;border-right:none;border-top-color:#fff}.maplibregl-popup-anchor-left .maplibregl-popup-tip{align-self:center;border-left:none;border-right-color:#fff}.maplibregl-popup-anchor-right .maplibregl-popup-tip{align-self:center;border-left-color:#fff;border-right:none}.maplibregl-popup-close-button{background-color:transparent;border:0;border-radius:0 3px 0 0;cursor:pointer;position:absolute;right:0;top:0}.maplibregl-popup-close-button:hover{background-color:rgb(0 0 0/5%)}.maplibregl-popup-content{background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:15px 10px;pointer-events:auto;position:relative}.maplibregl-popup-anchor-top-left .maplibregl-popup-content{border-top-left-radius:0}.maplibregl-popup-anchor-top-right .maplibregl-popup-content{border-top-right-radius:0}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-content{border-bottom-left-radius:0}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-content{border-bottom-right-radius:0}.maplibregl-popup-track-pointer{display:none}.maplibregl-popup-track-pointer *{pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-map:hover .maplibregl-popup-track-pointer{display:flex}.maplibregl-map:active .maplibregl-popup-track-pointer{display:none}.maplibregl-marker{left:0;position:absolute;top:0;transition:opacity .2s;will-change:transform}.maplibregl-user-location-dot,.maplibregl-user-location-dot:before{background-color:#1da1f2;border-radius:50%;height:15px;width:15px}.maplibregl-user-location-dot:before{animation:maplibregl-user-location-dot-pulse 2s infinite;content:"";position:absolute}.maplibregl-user-location-dot:after{border:2px solid #fff;border-radius:50%;box-shadow:0 0 3px rgba(0,0,0,.35);box-sizing:border-box;content:"";height:19px;left:-2px;position:absolute;top:-2px;width:19px}@keyframes maplibregl-user-location-dot-pulse{0%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(3)}to{opacity:0;transform:scale(1)}}.maplibregl-user-location-dot-stale{background-color:#aaa}.maplibregl-user-location-dot-stale:after{display:none}.maplibregl-user-location-accuracy-circle{background-color:#1da1f233;border-radius:100%;height:1px;width:1px}.maplibregl-crosshair,.maplibregl-crosshair .maplibregl-interactive,.maplibregl-crosshair .maplibregl-interactive:active{cursor:crosshair}.maplibregl-boxzoom{background:#fff;border:2px dotted #202020;height:0;left:0;opacity:.5;position:absolute;top:0;width:0}.maplibregl-cooperative-gesture-screen{align-items:center;background:rgba(0,0,0,.4);color:#fff;display:flex;font-size:1.4em;inset:0;justify-content:center;line-height:1.2;opacity:0;padding:1rem;pointer-events:none;position:absolute;transition:opacity 1s ease 1s;z-index:99999}.maplibregl-cooperative-gesture-screen.maplibregl-show{opacity:1;transition:opacity .05s}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:none}@media (hover:none),(width <= 480px){.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message{display:none}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:block}}.maplibregl-pseudo-fullscreen{height:100%!important;left:0!important;position:fixed!important;top:0!important;width:100%!important;z-index:99999}</style>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
 :root{
   --bg:#F7F7F5;--card:#FFFFFF;--ink:#17191C;--ink2:#5C636E;--line:#E5E7EA;
@@ -139,6 +138,7 @@ a{color:var(--pri);text-underline-offset:3px}
 .pin.on .pin-in{background:var(--ink);transform:scale(1.15)}
 .pin.done .pin-in{background:#9AA1AB}
 .maplibregl-ctrl-attrib{font-size:11px}
+#map:empty::before{content:"地图加载中…";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:14px}
 .mapfail{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:14px}
 
 /* 行程 */
@@ -186,12 +186,15 @@ a{color:var(--pri);text-underline-offset:3px}
 .way[aria-pressed="true"] b{color:var(--pri-d)}
 .dtime{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:14px}
 .dtime label{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
-.dtime select{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 10px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.dtime input{min-width:118px}
+.dtime select,.dtime input{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 10px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .dtime small{flex-basis:100%;font-size:12px;color:var(--ink2)}
 .cut{margin:14px 0 0 60px;padding:10px 12px;border-radius:12px;background:#EEF0F2;font-size:13px;display:grid;gap:4px}
 .cut b{font-size:13px}
 .cut span{color:var(--ink2)}
 .cut small{margin-left:8px;font-size:12px}
+.cut .textbtn{justify-self:start;font-size:13px}
+.wdn{margin:12px 0 0;font-size:14px;color:var(--ink2)}
 .night{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .night>.why{font-size:14px;color:var(--ink2);margin:0 0 12px}
 .night .stops{margin-top:12px}
@@ -434,6 +437,7 @@ details.menu li .p{font-size:14px;color:var(--ink2);font-variant-numeric:tabular
 .irow .nm{font-weight:600;font-size:16px}
 .irow .ko{font-size:13px;color:var(--ink2)}
 .irow .src{font-size:13px;color:var(--ink2);margin-top:4px}
+.irow .wr{font-size:13px;font-weight:400;min-height:36px;padding:0;color:var(--ink2)}
 .irow .why{font-size:13px;color:#6B3F00;margin-top:4px}
 .irow select{margin-top:6px;width:100%}
 .iline{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
@@ -564,16 +568,33 @@ const shareEnc=o=>{try{const b=new TextEncoder().encode(JSON.stringify(o));let s
 const shareDec=str=>{try{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return JSON.parse(new TextDecoder().decode(b))}catch(_){return null}};
 {const q=new URLSearchParams(location.search).get('s');const sh=q&&shareDec(q);
   if(sh&&Array.isArray(sh.d)&&sh.d.length){
-    saved={n:Math.min(6,Math.max(1,+sh.n||sh.d.length)),who:sh.w==='1'?'一个人':'和朋友',prefs:Array.isArray(sh.p)?sh.p:[],subs:Array.isArray(sh.q)?sh.q:[],pace:sh.pc||'正常',cur:+sh.c||0,
+    saved={old:saved?.days?.length?{days:saved.days,n:saved.n,date:saved.date||''}:null,date:/^\d{4}-\d\d-\d\d$/.test(sh.dt)?sh.dt:'',n:Math.min(6,Math.max(1,+sh.n||sh.d.length)),who:sh.w==='1'?'一个人':'和朋友',prefs:Array.isArray(sh.p)?sh.p:[],subs:Array.isArray(sh.q)?sh.q:[],pace:sh.pc||'正常',cur:+sh.c||0,
       days:sh.d.filter(x=>x&&x.s).map(x=>{const sw={};if(x.sw&&typeof x.sw==='object')Object.entries(x.sw).forEach(([k,v])=>{sw[k]={店:v}});
         return{slug:x.s,ti:+x.t||0,pick:1,swaps:sw,...(Array.isArray(x.m)?{mine:x.m,useMine:x.u!==0}:{}),...(Array.isArray(x.cu)?{custom:x.cu,customWhy:x.cw||'',ride:+x.r||15}:{}),...(+x.st?{start:+x.st}:{}),...(+x.en?{end:+x.en}:{}),
           ...(x.nt&&x.nt.s?{night:{slug:x.nt.s,ti:+x.nt.t||0,swaps:Object.fromEntries(Object.entries(x.nt.sw||{}).map(([k,v])=>[k,{店:v}]))}}:{})}})};
     if(saved.days.length)fromShare=true}}
 /* 排好的行程（每天的街区、换过的卡、加的店、改过的计划、今天走到的进度）存下来，关掉再开、没网都还在 */
-const trip={n:saved?.n||3,who:saved?.who||'和朋友',prefs:new Set(saved?.prefs||[]),subs:new Set(saved?.subs||[]),pace:saved?.pace||'正常',days:Array.isArray(saved?.days)?saved.days:[],cur:0,first:null};
+const trip={old:saved?.old||null,date:saved?.date||'',n:saved?.n||3,who:saved?.who||'和朋友',prefs:new Set(saved?.prefs||[]),subs:new Set(saved?.subs||[]),pace:saved?.pace||'正常',days:Array.isArray(saved?.days)?saved.days:[],cur:0,first:null};
 trip.cur=Math.min(saved?.cur||0,Math.max(trip.days.length-1,0));
-const save=()=>ls.set('sd_trip',JSON.stringify({n:trip.n,who:trip.who,prefs:[...trip.prefs],subs:[...trip.subs],pace:trip.pace,days:trip.days,cur:trip.cur}));
+const save=()=>ls.set('sd_trip',JSON.stringify({old:trip.old,date:trip.date,n:trip.n,who:trip.who,prefs:[...trip.prefs],subs:[...trip.subs],pace:trip.pace,days:trip.days,cur:trip.cur}));
 const seoulDate=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'});
+/* ---------- 哪天去、那天开不开门（01-02）----------
+   店卡的 周 = [不重样的几种时间, 周一到周日各是第几种]，一种是 [开, 关, [[休起, 休止, 写给人看的休起]…], 末单]，0 是休息，null 没登记。
+   选了日期的按那天是周几算，「今天」页按首尔当天算；没选日期用一周里最常见的那种营业日。只管每周固定的时间，节假日不管。
+   setWD 把这个街区每家店的 营业、休息、末单、今休 换成那天的，所有算时间的地方照旧读这几个字段 */
+const WK='一二三四五六日',addDay=(s,n)=>{const t=new Date(s+'T00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)},wdOf=s=>(new Date(s+'T00:00Z').getUTCDay()+6)%7;
+const onToday=()=>view.name==='today'||view.name==='near'&&near.back==='today';
+const dayWD=d=>{if(d.wd!=null)return d.wd;if(onToday())return wdOf(seoulDate());const i=trip.days.findIndex(x=>x===d||x.night===d);return trip.date&&i>=0?wdOf(addDay(trip.date,i)):-1};
+function onWD(p,w){const z=p.周;if(!z)return p;const n=[...z[1]],最常=()=>z[0][n.filter(i=>z[0][i]).sort((a,b)=>n.filter(x=>x===b).length-n.filter(x=>x===a).length)[0]];
+  let x=w<0?最常():z[0][z[1][w]];p.今休=x===0?1:0;if(x===null)x=最常();
+  p.营业=x?x[1]-x[0]>=1440?'24 小时':`${hm(x[0])} ~ ${hm(x[1])}`:'';p.休息=x?x[2]:[];p.末单=x&&x[3]||undefined;
+  p.休息文=x?[...x[2].map(([a,b,c])=>`${hm(c)}–${hm(b)} 午休`),x[3]?`最后点单 ${hm(x[3])}`:''].filter(Boolean).join('，'):'';return p}
+function setWD(D,w){const B=Object.hasOwn(D,'池')?D:Object.getPrototypeOf(D);if(B._wd===w)return;B._wd=w;
+  for(const L of[B.池,B.发现||[],...Object.values(B.候补||{}),...B.主题.map(t=>t.站)])for(const p of L)onWD(p,w)}
+/* 「周一至周五 11:00–22:00；周六 12:00–20:00；周日休息」，七天一样的不写；rests 只列固定休息日 */
+const rests=p=>p.周?[...WK].filter((_,i)=>p.周[0][p.周[1][i]]===0):[];
+function weekTxt(p){if(!p.周||p.周[0].length<2)return'';const g=[];[...WK].forEach((c,i)=>{const k=p.周[1][i];g.length&&g.at(-1).k===k?g.at(-1).d.push(c):g.push({k,d:[c]})});
+  return g.map(({k,d})=>{const x=p.周[0][k],n=d.length>2?`周${d[0]}至周${d.at(-1)}`:d.map(c=>'周'+c).join('、');return n+(x?` ${hm(x[0])}–${hm(x[1])}`:x===0?'休息':'没登记')}).join('；')}
 /* ---------- 埋点（12-03 夜，定义见 指标与埋点.md）----------
    只记动作、个数和用时，不记攻略原文、截图、用户说的话和位置。本机留最近 1000 条（sd_ev）；
    Claude 版里每次打开另存一份到 db 的 ev/<这次打开>：平台只让页面主人和编辑者写（发布时规则也只让他们读），看分享链接的人只记在自己浏览器里 */
@@ -606,23 +627,35 @@ const themeScore=(t,sh)=>{const ps=t.偏好.filter(p=>p!=='一个人'),hit=ps.fi
   return (trip.who==='一个人'&&t.偏好.includes('一个人')?100:0)+(hit?hit*10-(ps.length-hit):0)+subHit(t).length*8+paceScore(t)+(t.时段==='半天'?(sh?200:-50):0)};
 function pickTheme(z,pn,sh){let best=0,bs=-Infinity;
   z.主题.forEach((t,i)=>{if(t.时段==='晚上')return;if(pn===undefined?t.默认===false:(t.片||'')!==pn)return;const s=themeScore(t,sh);if(s>bs){bs=s;best=i}});return best}
-function replan(){
-  let order=OV.街区.filter(z=>z.有数据).map((z,i)=>({z,s:zScore(z),i})).sort((a,b)=>b.s-a.s||b.z.卡数-a.z.卡数||a.i-b.i).map(o=>o.z);
-  if(trip.first){const f=order.find(z=>z.slug===trip.first);order=[f,...order.filter(z=>z!==f)]}
-  trip.days=order.slice(0,trip.n).map(z=>({slug:z.slug,ti:pickTheme(z),swaps:{}}));trip.cur=0}
+/* f：指定第一天去的街区 */
+function zoneOrder(f){
+  const order=OV.街区.filter(z=>z.有数据).map((z,i)=>({z,s:zScore(z),i})).sort((a,b)=>b.s-a.s||b.z.卡数-a.z.卡数||a.i-b.i).map(o=>o.z);
+  return f?[order.find(z=>z.slug===f),...order.filter(z=>z.slug!==f)]:order}
+/* 重新排之前把现在这份留一份，行程页最下面能换回来；只按喜好重排、没动过的那种不顶掉之前留的 */
+const touched=d=>!!(d.mine||d.custom||d.pick||d.start||d.end||d.night||(d.add||[]).some(x=>!x.lk)||Object.values(d.swaps||{}).some(x=>!x.lk));
+const keepOld=()=>{if(trip.days.length&&(!trip.old||trip.days.some(touched)))trip.old={days:trip.days,n:trip.n,date:trip.date}};
+function replan(){keepOld();
+  trip.days=zoneOrder(trip.first).slice(0,trip.n).map(z=>({slug:z.slug,ti:pickTheme(z),swaps:{}}));trip.cur=0}
 
 /* ---------- 数据：每个街区一份压缩数据 ---------- */
-const cache={};
+const cache={},loading={},raw={};
 /* 行程里的街区，数据存一份在本机；不在行程里的删掉腾地方，存不下就算了 */
 const inTrip=s=>trip.days.some(d=>d.slug===s||d.night&&d.night.slug===s);
 function keepDeck(slug,t){if(!inTrip(slug))return;
   ls.keys().filter(k=>k.startsWith('sd_deck_')&&!inTrip(k.slice(8))).forEach(ls.del);
   if(ls.get('sd_deck_'+slug)!==t)ls.set('sd_deck_'+slug,t)}
-const keepTrip=()=>trip.days.forEach(d=>{loadDeck(d.slug).catch(()=>{});if(d.night)loadDeck(d.night.slug).catch(()=>{})});
-async function loadDeck(slug){
-  if(cache[slug])return cache[slug];
+const keepTrip=()=>trip.days.flatMap(d=>d.night?[d.slug,d.night.slug]:[d.slug]).forEach(s=>loadDeck(s).then(()=>{if(raw[s]&&inTrip(s)){keepDeck(s,raw[s]);delete raw[s]}}).catch(()=>{}));
+/* 首页就先下载：有排好的行程下行程里的，没有就按现在选的喜好下大概会排到的那几天，一个一个下；离开首页就停（01-02） */
+let warming=false;
+async function warm(){if(warming)return;warming=true;const bad=new Set();
+  while(view.name==='home'){const s=(trip.days.length?trip.days:zoneOrder().slice(0,trip.n)).map(d=>d.slug).find(s=>!cache[s]&&!bad.has(s));if(!s)break;
+    try{await loadDeck(s)}catch(_){bad.add(s)}}
+  warming=false}
+/* 同一份正在下载时不重复下 */
+async function loadDeck(slug){return cache[slug]||(loading[slug]||=fetchDeck(slug).finally(()=>delete loading[slug]))}
+async function fetchDeck(slug){
   let t;
-  try{const r=await fetch(`deck/${slug}.gz.txt`);if(!r.ok)throw new Error(r.status);t=(await r.text()).trim();keepDeck(slug,t)}
+  try{const r=await fetch(`deck/${slug}.gz.txt`);if(!r.ok)throw new Error(r.status);t=(await r.text()).trim();if(inTrip(slug))keepDeck(slug,t);else raw[slug]=t}
   catch(e){t=ls.get('sd_deck_'+slug);if(!t)throw e}/* 没网时用上次存下的那份 */
   const u=Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   return cache[slug]=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
@@ -639,10 +672,27 @@ function leg(D,a,b){const m=meters(a,b)*(D.常数.绕路系数||1.3),w=Math.max(
 const MAXSTOPS=9;
 /* 主题阵容里的店是生成时复制的一份，菜单、点什么这些后加的字段在店池里，按店名取店池那份 */
 const fresh=(D,s)=>{D._i||(D._i=new Map(D.池.map(p=>[p.店,p])));return D._i.get(s.店)||s};
-function stopsOf(d,D){const t=D.主题[d.ti]||D.主题[0];D._t0=d.start||t.出门||D.出门;D._st=t.起点&&!useMine(d)?[t.起点.名,...ll(D,{xy:t.起点.xy})]:null;let st=t.站.map((s,i)=>{const w=d.swaps[i];return{...fresh(D,w||s),...(w?.lk?{lk:w.lk,lkFrom:w.lkFrom}:{}),_bi:i}});
+/* 走到时这家店行不行：不行就说原因 */
+function misfit(o){const p=o.s,h=hoursOf(p),t=o.开;return h&&t>h[1]-30||p.末单&&t>p.末单?'到的时候快关门了':(p.休息||[]).some(([a,b])=>t>=a&&t<b)?'到的时候在午休':o.等>30?'到的时候还没开门':''}
+/* 顶替走法里的一站：同一类、900 米内、评价够好、那天开门，同品类和近的优先；追星的站只用打卡点顶 */
+function standIn(D,st,s,因){const P=ll(D,s),used=new Set(st.map(x=>x.店)),idol=s.追星&&trip.prefs.has('追星');
+  return[...D.池,...D.发现].filter(p=>p.组===s.组&&!p.今休&&!used.has(p.店)&&(idol?p.追星:okLike(p)&&(p.结论||p.本地))).map(p=>({p,m:meters(P,ll(D,p))})).filter(x=>x.m<=900)
+    .sort((a,b)=>vScore(b.p)+(b.p.品类===s.品类?.5:0)-b.m/600-(vScore(a.p)+(a.p.品类===s.品类?.5:0)-a.m/600)).slice(0,6).map(x=>({...x.p,_bi:s._bi,_for:s._for||{店:s.店,名:nameOf(s),因}}))}
+/* 那天有站走到时没开门、午休或快关门：先试着挪一站，挪不好就换掉走法里的那一站（自己选的不换）。没有这种站时原样返回 */
+function fitDay(D,st,keep){const 饭=o=>o.s.组==='吃饭',val=L=>{const tl=timeline(D,L),n=tl.out.filter(misfit).length;
+    return{L,n,c:n*1e4+tl.end+tl.out.reduce((a,o,i)=>a+(饭(o)?(o.开>=660&&o.开<=870||o.开>=1020&&o.开<=1260?0:60)+(i&&饭(tl.out[i-1])?120:0):0),0)}};
+  let cur=val(st);
+  for(let k=0;k<4&&cur.n;k++){const tl=timeline(D,cur.L),c=[];
+    cur.L.forEach((s,i)=>{const r=cur.L.filter((_,j)=>j!==i);for(let j=0;j<=r.length;j++)if(j!==i)c.push(val([...r.slice(0,j),s,...r.slice(j)]))});
+    let b=c.sort((x,y)=>x.c-y.c)[0];
+    if(!b||b.n>=cur.n)b=tl.out.flatMap((o,i)=>{const why=misfit(o);return why&&!keep(o.s)?standIn(D,cur.L,o.s,why).map(p=>val(cur.L.map((s,j)=>j===i?p:s))):[]}).sort((x,y)=>x.c-y.c)[0];
+    if(!b||b.n>=cur.n)break;cur=b}
+  return cur.L}
+function stopsOf(d,D){const t=D.主题[d.ti]||D.主题[0],wd=dayWD(d),off=[],休=s=>{off.push({s,why:`周${WK[wd]}休息`,我:s._mi!=null||s._add||s._ci!=null||!!d.swaps[s._bi]});return[]};setWD(D,wd);D._ride=d.ride||15;D._t0=d.start||t.出门||D.出门;D._st=t.起点&&!useMine(d)?[t.起点.名,...ll(D,{xy:t.起点.xy})]:null;let st=t.站.map((s,i)=>{const w=d.swaps[i];return{...fresh(D,w||s),...(w?.lk?{lk:w.lk,lkFrom:w.lkFrom}:{}),_bi:i}});
+  if(st.some(s=>s.今休))for(let i=st.length-1;i>=0;i--){const s=st[i];if(s.今休){const r=d.swaps[s._bi]?null:standIn(D,st,s,`周${WK[wd]}休息`)[0];st.splice(i,1,...(r?[r]:休(s)))}}
   /* 按攻略排的这一天（d.mine）：攻略里勾的店为主；不到 4 家时，从这天的走法里补离它们最近的几站，凑到 5 站 */
-  const own=useMine(d)?d.mine.map((k,mi)=>{const p=shopBy(D,k);return p?{...fresh(D,p),_mi:mi}:null}).filter(Boolean):[];
-  if(own.length){const fill=st.filter(s=>!own.some(o=>o.店===s.店)).map(s=>({s,m:Math.min(...own.map(o=>meters(ll(D,o),ll(D,s))))})).sort((a,b)=>a.m-b.m).map(x=>x.s);
+  const own=useMine(d)?d.mine.map((k,mi)=>{const p=shopBy(D,k);return p?{...fresh(D,p),_mi:mi}:null}).filter(Boolean).flatMap(s=>s.今休?休(s):[s]):[];
+  if(own.length){const fill=st.filter(s=>!own.some(o=>o.店===s.店)&&!d.mine.includes(s._for?.店)).map(s=>({s,m:Math.min(...own.map(o=>meters(ll(D,o),ll(D,s))))})).sort((a,b)=>a.m-b.m).map(x=>x.s);
     /* 攻略里全是逛的、没有吃饭的店：从这天的走法里补一家离得最近、评分不低的饭（12-03 线上实测 7 家全是店、一天没饭） */
     const ok=x=>verdict(x)?.v!==0,meal=!own.some(x=>x.组==='吃饭')&&(fill.find(x=>x.组==='吃饭'&&ok(x))||fill.find(x=>x.组==='吃饭'));
     /* 其余补位：离攻略里的店近、评分不低、和已有的店不重样（12-03 实测补进两家咖啡，加上攻略里的一共三家咖啡） */
@@ -657,16 +707,16 @@ function stopsOf(d,D){const t=D.主题[d.ti]||D.主题[0];D._t0=d.start||t.出�
         const a=st[i-1],b=st[i],c=(a?meters(ll(D,a),P):0)+(b?meters(P,ll(D,b)):0)-(a&&b?meters(ll(D,a),ll(D,b)):0);
         if(at>=690&&at<=810&&c<bc){bc=c;bi=i}const d=Math.abs(at-750);if(d<fc){fc=d;fi=i}}
       if(bi<0)bi=fi;if(bi>=0)st.splice(bi,0,meal)}}
+  if(!d.custom?.length)st=fitDay(D,st,s=>s._mi!=null||!!d.swaps[s._bi]);
   /* AI 改过的这一天（d.custom）：照改完的顺序走；改过步行上限的，超过上限的段建议坐车 */
-  D._ride=d.ride||15;
-  if(d.custom&&d.custom.length){const c=d.custom.map((k,ci)=>{const p=shopBy(D,k);return p?{...fresh(D,p),_ci:ci,...(d.mine&&d.mine.includes(k)?{_mi:d.mine.indexOf(k)}:{})}:null}).filter(Boolean);if(c.length)st=c}
+  if(d.custom&&d.custom.length){const c=d.custom.map((k,ci)=>{const p=shopBy(D,k);return p?{...fresh(D,p),_ci:ci,...(d.mine&&d.mine.includes(k)?{_mi:d.mine.indexOf(k)}:{})}:null}).filter(Boolean);if(c.length){off.length=0;st=c.flatMap(s=>s.今休?休(s):[s])}}
   /* 从附近加进来的店：插在绕路最少、而且到的时候开着门的位置；哪儿都赶不上营业时间就排最后 */
-  for(const p of d.add||[]){if(st.some(x=>x.店===p.店))continue;const P=ll(D,p),h=hoursOf(p);let bi=st.length,bc=Infinity;
+  for(const a of d.add||[]){if(st.some(x=>x.店===a.店))continue;const p=onWD({...a,周:fresh(D,a).周||shopBy(D,a.店)?.周},wd);if(p.今休){休({...p,_add:1});continue}const P=ll(D,p),h=hoursOf(p);let bi=st.length,bc=Infinity;
     for(let i=0;i<=st.length;i++){const a=st[i-1],b=st[i];
       const c=(a?meters(ll(D,a),P):0)+(b?meters(P,ll(D,b)):0)-(a&&b?meters(ll(D,a),ll(D,b)):0);
       if(c>=bc)continue;if(h){const at=timeline(D,[...st.slice(0,i),p]).out[i].到;if(at<h[0]||at>h[1]-30)continue}bc=c;bi=i}
     st.splice(bi,0,{...p,_add:1})}
-  return st}
+  st.off=off;return st}
 const useMine=d=>!!(d.mine&&d.mine.length)&&d.useMine!==false;
 /* 攻略里的店没有现成顺序：从街区起点出发，每次去走得最近、到的时候开着门的那家；都没开就先去最早开门的 */
 /* 一天有两家以上饭店时：剩下的别的店平均分到每两顿之间，分到的站数没走完不去下一家饭店；第一顿和走够了的那顿优先去（12-05 修 K-4，汉南曾 12:33、13:38、14:50 连吃三顿） */
@@ -693,11 +743,11 @@ function cutTL(D,st,end){let tl=timeline(D,st);const cut=[];
    用这个街区数据的一份浅拷贝来算，和白天同一个街区时也不会互相改掉起点和出门时间。白天的站在前 nDay 个，晚上的站带 o.D 和 o.nt */
 const nDecks={};
 const nightDeck=s=>cache[s]&&(nDecks[s]&&Object.getPrototypeOf(nDecks[s])===cache[s]?nDecks[s]:(nDecks[s]=Object.create(cache[s])));
-function dayTL(d,D){const st=stopsOf(d,D),tl=d.start||d.end?cutTL(D,st,d.end):Object.assign(timeline(D,st),{cut:[]});tl.nDay=tl.out.length;tl.dayEnd=tl.end;
+function dayTL(d,D){const st=stopsOf(d,D),tl=d.start||d.end?cutTL(D,st,d.end):Object.assign(timeline(D,st),{cut:[]});tl.cut.push(...st.off);tl.nDay=tl.out.length;tl.dayEnd=tl.end;
   const n=!d.end&&d.night,Dn=n&&nightDeck(n.slug);if(!Dn||!tl.out.length)return tl;
   const t=Dn.主题[n.ti]||Dn.主题[0],ns=stopsOf(n,Dn),last=tl.out[tl.out.length-1].p;if(!ns.length)return tl;
   Dn._st=['白天最后一站',last[0],last[1]];Dn._t0=Math.max(tl.end,(t.出门||1080)-leg(Dn,last,ll(Dn,ns[0])).分);
-  const nt=cutTL(Dn,ns,0);nt.out.forEach(o=>{o.D=Dn;o.nt=1});
+  const nt=cutTL(Dn,ns,0);nt.cut.push(...ns.off);nt.out.forEach(o=>{o.D=Dn;o.nt=1});
   return{...tl,out:[...tl.out,...nt.out],end:nt.end,cut:[...tl.cut,...nt.cut],night:{D:Dn,t,slug:n.slug}}}
 /* 晚上可以去哪：各街区写好的晚上走法，这一天的街区排最前，其余按坐车远近 */
 function nightOpts(d){const o=OV.起点[d.slug],r=s=>s===d.slug?0:o&&OV.起点[s]?Math.round(8+meters([o[1],o[2]],[OV.起点[s][1],OV.起点[s][2]])*1.3/1000*2.5):99;
@@ -711,7 +761,7 @@ const okLike=p=>p.结论?verdict(p)?.v!==0:(p.本地?.分>=4&&p.本地.人>=30);
 const food=k=>SUBS.美食?.includes(k);
 /* 吃的小分支：换掉当天第一顿能换的饭，600 米内、评价够好，换上后不能让别的站排不进、不能等开门超过 30 分钟。换成了返回那家店 */
 function foodSwap(d,D,k){const cur=stopsOf(d,D),seen=new Set(cur.map(s=>s.店)),o=cur.find(s=>s.组==='吃饭'&&s._bi!=null&&!d.swaps[s._bi]&&!s.追星&&!(s.细||[]).some(x=>trip.subs.has(x)));if(!o)return null;
-  const O=ll(D,o),c=[...D.池,...D.发现].filter(p=>p.组==='吃饭'&&(p.细||[]).includes(k)&&okLike(p)&&!seen.has(p.店)).map(p=>({p,m:meters(O,ll(D,p))})).filter(x=>x.m<=600)
+  const O=ll(D,o),c=[...D.池,...D.发现].filter(p=>p.组==='吃饭'&&(p.细||[]).includes(k)&&okLike(p)&&!p.今休&&!seen.has(p.店)).map(p=>({p,m:meters(O,ll(D,p))})).filter(x=>x.m<=600)
     .sort((a,b)=>a.m-(a.p.本地?.分||4)*150-(a.p.结论?150:0)-(b.m-(b.p.本地?.分||4)*150-(b.p.结论?150:0))).slice(0,3);
   for(const {p} of c){const before=dayTL(d,D).cut.length;d.swaps[o._bi]={...p,lk:k,lkFrom:nameOf(o)};
     const tl=dayTL(d,D),x=tl.out.find(x=>x.s.店===p.店);if(tl.cut.length>before||!x||x.等>30){delete d.swaps[o._bi];continue}
@@ -722,7 +772,7 @@ function likeAdd(d,D){
   /* 吃的小分支在自动挑的走法里放不下（如弘大「从披萨吃到烤肉」，附近酱蟹店 16:00 才开）：在同一片、同为整天或半天的走法里，
      按原来的挑法得分 + 能放下几个吃的小分支 × 30 重挑。用户自己点的走法（d.pick）和朋友分享来的不换 */
   if(!d.pick){const z0=zone(d.slug),t0=z0.主题[d.ti]||{},fs=[...trip.subs].filter(k=>food(k)&&(z0.细?.[k]||0)>0);
-    if(fs.length){const fit=i=>{const x={...d,ti:i,swaps:{}};return fs.filter(k=>stopsOf(x,D).some(s=>(s.细||[]).includes(k))||foodSwap(x,D,k)).length};
+    if(fs.length){const fit=i=>{const x={...d,ti:i,swaps:{},wd:dayWD(d)};return fs.filter(k=>stopsOf(x,D).some(s=>(s.细||[]).includes(k))||foodSwap(x,D,k)).length};
       if(fit(d.ti)<fs.length){let best=d.ti,bs=-Infinity;
         z0.主题.forEach((t,i)=>{if(t.时段==='晚上'||t.时段!==t0.时段||(t.片||'')!==(t0.片||'')||(!t0.片&&t.默认===false))return;const s=themeScore(t)+fit(i)*30;if(s>bs){bs=s;best=i}});
         if(best!==d.ti){d.ti=best;d.swaps={}}}}}
@@ -736,7 +786,7 @@ function likeAdd(d,D){
     if(n>=max)continue;
     const pool=idol?OV.追星.filter(e=>e.街区===d.slug&&e.坐标&&(e.团体表||[]).includes(k)).map(e=>e.店卡&&D.池.find(p=>p.店===e.店卡)||idolSpots(d.slug,D).find(x=>x.追星===e)).filter(Boolean)
       :[...D.池,...D.发现].filter(p=>(p.细||[]).includes(k)&&okLike(p));
-    const c=pool.filter(p=>!seen.has(p.店)).map(p=>({p,m:cost(ll(D,p))})).filter(x=>x.m<=(idol?1500:700))
+    const c=pool.filter(p=>!seen.has(p.店)&&!p.今休).map(p=>({p,m:cost(ll(D,p))})).filter(x=>x.m<=(idol?1500:700))
       .sort((a,b)=>a.m-(a.p.本地?.分||4)*150-(a.p.结论?150:0)-(b.m-(b.p.本地?.分||4)*150-(b.p.结论?150:0))).slice(0,3);
     for(const {p,m} of c){const before=dayTL(d,D).cut.length;d.add=[...(d.add||[]),{...p,lk:k,lkm:Math.max(1,Math.round(m*(D.常数.绕路系数||1.3)/(D.常数.每分钟米数||75)))}];
       const tl=dayTL(d,D);if(tl.cut.length>before||tl.cut.some(x=>x.s.店===p.店)){d.add.pop();continue}
@@ -874,9 +924,11 @@ function bindReviews(){const sh=$('#sheet');sh.querySelectorAll('[data-rt]').for
 const noRevHTML=p=>p.kakao链接?`<h4>Kakao 上怎么说</h4><p class="kk tip">这家在 Kakao 地图上能查到，我们还没整理它的评价。<a href="${esc(p.kakao链接)}" target="_blank" rel="noopener">去 Kakao 地图看韩文评价</a></p>`:'';
 function verdictHTML(s){const v=verdict(s);if(!v)return '';return `<div class="verdict">${v.t?`<span class="vb ${v.c}">${esc(v.t)}</span>`:''}${v.why?`<small>${esc(v.why)}</small>`:''}</div>`}
 /* 首尔现在是几点，这家开着没有（营业时间写成「11:00 ~ 21:30」的才判断） */
-function openNow(s){const m=(s.营业||'').match(/(\d{1,2}):(\d{2})\s*[~～-]\s*(\d{1,2}):(\d{2})/);if(!m)return null;
+function openNow(s){const d=wdOf(seoulDate()),z=s.周?onWD({周:s.周},d):s;if(z.今休)return{t:'今天休息',c:'shut'};if(z.营业==='24 小时')return{t:'营业中',c:'open'};
+  const m=(z.营业||'').match(/(\d{1,2}):(\d{2})\s*[~～-]\s*(\d{1,2}):(\d{2})/);if(!m)return null;
   const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})),t=now.getHours()*60+now.getMinutes();
-  const a=+m[1]*60+ +m[2];let b=+m[3]*60+ +m[4];if(b<=a)b+=1440;const tt=t<a&&t+1440<b?t+1440:t;
+  const a=+m[1]*60+ +m[2];let b=+m[3]*60+ +m[4];if(b<=a)b+=1440;const tt=t<a&&t+1440<b?t+1440:t,r=s.周&&(z.休息||[]).find(([,e,c])=>tt>=c&&tt<e);
+  if(r)return{t:`午休到 ${hm(r[1])}`,c:'shut'};
   if(tt>=a&&tt<b)return b-tt<=60?{t:'快关门了',c:'shut'}:{t:'营业中',c:'open'};
   return t<a?{t:`${m[1].padStart(2,'0')}:${m[2]} 开门`,c:''}:{t:'今天已关门',c:'shut'}}
 
@@ -911,7 +963,7 @@ function initMap(){
       map.addSource('zones',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       map.addLayer({id:'zone-fill',type:'fill',source:'zones',paint:{'fill-color':'#2452D6','fill-opacity':['case',['get','on'],.16,.07]}},'route-walk');
       map.addLayer({id:'zone-line',type:'line',source:'zones',paint:{'line-color':'#2452D6','line-width':['case',['get','on'],2,1],'line-opacity':.5}},'route-walk');
-      mapReady=true;map.resize();render()});
+      mapReady=true;map.resize();nearBtn();render()});
     if(window.ResizeObserver)new ResizeObserver(()=>{map&&map.resize()}).observe($('#mapBox'));
     map.on('error',e=>{if(String(e?.error?.message||'').match(/style|Failed to fetch/i))mapFail()});
   }catch(e){mapFail()}
@@ -942,8 +994,11 @@ function mapDay(D,tl,on=-1,done=-1){
 /* 手机上地图跟着当前页面走：放进当前页面的地图位 */
 function placeMap(slot){if(isMobile()){const s=$(slot);if(s&&$('#mapBox').parentNode!==s){s.appendChild($('#mapBox'))}}else if($('#mapBox').parentNode!==$('.app'))$('.app').appendChild($('#mapBox'));if(map){map.resize();requestAnimationFrame(()=>map&&map.resize())}}
 
+/* 「看看这附近有什么」要等地图和这一天的路线都好了才出现 */
+function nearBtn(){const b=$('#nearHere');if(b)b.hidden=!(view.name==='trip'&&mapReady&&view.tl)}
+
 /* ---------- 首页 ---------- */
-function renderHome(){
+function renderHome(){warm();
   $('#segN').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===trip.n}">${n}</button>`).join('');
   $('#segWho').innerHTML=['一个人','和朋友'].map(w=>`<button class="chip" type="button" data-w="${w}" aria-pressed="${w===trip.who}">${ic(w==='一个人'?'user':'people')}${w}</button>`).join('');
   $('#segPref').innerHTML=PREFS.map(p=>`<button class="chip" type="button" data-p="${p}" aria-pressed="${trip.prefs.has(p)}">${p}</button>`).join('');
@@ -1088,24 +1143,41 @@ function stayHTML(){const b=stayPick();if(!b)return'';const z=zone(b.c),st=OV.�
 const stayShown=new Set();
 function watchStay(){const el=$('#dayBody .stay'),b=stayPick();if(!el||!b)return;const k=b.c+'|'+trip.days.map(d=>d.slug).join(',');if(stayShown.has(k)||!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stayShown.add(k);track('book_show',{类型:'酒店',街区:b.c,渠道:TRIPST[b.c]?'Trip.com+Booking':'Booking'});io.disconnect()}},{threshold:.5});io.observe(el)}
+/* ---------- 日期（01-02）---------- */
+const dateTxt=i=>{const s=addDay(trip.date,i);return`${+s.slice(5,7)}/${+s.slice(8)} 周${WK[wdOf(s)]}`};
+/* 没选日期时，提醒这天哪几家有固定休息日 */
+const dateTip=st=>{if(trip.date)return`营业时间按周${WK[wdOf(addDay(trip.date,trip.cur))]}算，节假日以店家通知为准。`;
+  const r=st.filter(s=>rests(s).length);return r.length?`${r.slice(0,3).map(s=>`${esc(nameOf(s))}${rests(s).map(c=>'周'+c).join('、')}休息`).join('，')}，选上日期会自动避开。`:'选上日期，会避开那天休息的店。'};
+const forTxt=st=>{const a=st.filter(s=>s._for);return a.length?`<br>${a.map(s=>`${esc(s._for.名)}${esc(s._for.因)}，换成了附近的${esc(nameOf(s))}`).join('；')}。`:''};
+/* 日期变了，按小分支加的店要重挑：先撤掉 */
+const unlike=d=>{if(d.add)d.add=d.add.filter(x=>!x.lk);Object.keys(d.swaps||{}).forEach(k=>{if(d.swaps[k]?.lk)delete d.swaps[k]});d.lk=undefined};
+/* 这天自己选的店（攻略里的、换的、加的）在周几有几家休息 */
+const shutCnt=(d,D,w)=>!D?0:[...new Set([...(d.custom||(useMine(d)?d.mine:[])),...Object.values(d.swaps||{}).map(x=>x.店),...(d.add||[]).map(x=>x.店)])].filter(k=>{const z=shopBy(D,k)?.周;return z&&z[0][z[1][w]]===0}).length;
+/* 和哪天对调，两天加起来休息的店最少；没有更好的返回 null */
+function flipDay(i){if(!trip.date)return null;const w=k=>wdOf(addDay(trip.date,k)),n=(a,k)=>shutCnt(trip.days[a],cache[trip.days[a].slug],w(k));let b=null,bn=0;
+  trip.days.forEach((x,j)=>{if(j===i||!cache[x.slug])return;const g=n(i,i)+n(j,j)-n(i,j)-n(j,i);if(g>bn){bn=g;b=j}});return b}
 async function renderTrip(){
-  save();keepTrip();
+  save();
   $('#tripTitle').textContent=`首尔 ${trip.days.length} 日`;
-  $('#dayTabs').innerHTML=trip.days.map((d,i)=>`<button class="dtab" role="tab" type="button" data-i="${i}" aria-selected="${i===trip.cur}"><small>第 ${i+1} 天</small><b>${esc(dayNm(d))}</b></button>`).join('');
+  $('#dayTabs').innerHTML=trip.days.map((d,i)=>`<button class="dtab" role="tab" type="button" data-i="${i}" aria-selected="${i===trip.cur}"><small>第 ${i+1} 天${trip.date?` · ${dateTxt(i)}`:''}</small><b>${esc(dayNm(d))}</b></button>`).join('');
   const d=trip.days[trip.cur],z=zone(d.slug),ph=photo(d.slug);
-  if(!cache[d.slug])$('#dayBody').innerHTML='<div class="dayhead"><div class="skel" style="height:auto;aspect-ratio:2/1"></div></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-  dock(`<button class="btn pri" type="button" id="goToday">${ic('nav')}今天就去这天</button>`);
-  let D;try{D=await loadDeck(d.slug)}catch(e){track('load_fail',{街区:d.slug,在线:navigator.onLine});
+  /* 先下当前这天，到了就显示，别的天随后再下 */
+  loadDeck(d.slug).catch(()=>{}).then(keepTrip);
+  if(!cache[d.slug]){view.D=view.tl=null;nearBtn();$('#dayBody').innerHTML='<div class="dayhead"><div class="skel" style="height:auto;aspect-ratio:2/1"></div></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>'}
+  /* 路线排好之前不能点：那时「今天」没有内容可显示 */
+  const btn=ok=>dock(`<button class="btn pri" type="button" id="goToday"${ok?'':' disabled'}>${ok?ic('nav')+'今天就去这天':'路线加载中…'}</button>`),gone=()=>trip.days[trip.cur]!==d||view.name==='home'||view.name==='imp';
+  btn(false);
+  let D;try{D=await loadDeck(d.slug)}catch(e){if(gone())return;dock('');track('load_fail',{街区:d.slug,在线:navigator.onLine});
     $('#dayBody').innerHTML=`<div class="err" style="margin-top:16px">这一天的路线没加载出来，可能是网络不好。<button class="btn sec" type="button" id="retry">再试一次</button></div>`;$('#retry').onclick=renderTrip;return}
   if(d.night&&!d.end)try{await loadDeck(d.night.slug)}catch(_){}
-  if(trip.days[trip.cur]!==d)return;
+  if(gone())return;
   D.街区=D.街区||{};D.街区.slug=d.slug;
-  if(trip.subs.size&&!d.lk){likeAdd(d,D);if(d.night)try{await loadDeck(d.night.slug)}catch(_){}if(trip.days[trip.cur]!==d)return}
+  if(trip.subs.size&&!d.lk){likeAdd(d,D);if(d.night)try{await loadDeck(d.night.slug)}catch(_){}if(gone())return}
   const t=D.主题[d.ti]||D.主题[0];
   /* 片区（12-07）：街区下面能单独逛的一片，选了以后标题、一句话、走法都换成这一片的 */
   const pz=z.片区||[],cur=t.片||'',pi=pz.find(p=>p.名===cur),tw=D.主题.map((x,i)=>[x,i]).filter(([x])=>(x.片||'')===cur&&x.时段!=='晚上'),hasMine=!!(d.mine&&d.mine.length);
   /* 走法卡片（12-07）：每种走法一张，写是什么样的一天、几站、从几点到几点（按这一天设的开始时间算） */
-  const wi=new Map(tw.map(([x,i])=>{const st=stopsOf({ti:i,swaps:{},start:d.start},D),l=timeline(D,st);return[i,{n:st.length,a:D._t0,b:l.end}]}));
+  const wi=new Map(tw.map(([x,i])=>{const st=stopsOf({ti:i,swaps:{},start:d.start,wd:dayWD(d)},D),l=timeline(D,st);return[i,{n:st.length,a:D._t0,b:l.end}]}));
   const tl=dayTL(d,D),stops=tl.out.slice(0,tl.nDay).map(o=>o.s);
   const walk=tl.out.slice(0,tl.nDay).reduce((s,o)=>s+(o.leg.走||0),0),used=new Set(trip.days.map(x=>x.slug));
   const rng=(a,b,k)=>Array.from({length:(b-a)/k+1},(_,j)=>a+j*k),opt=(v,l,on)=>`<option value="${v}"${on?' selected':''}>${l}</option>`;
@@ -1117,9 +1189,12 @@ async function renderTrip(){
           <div><div class="nm">${esc(hdName(o.s)[0])}</div><div class="ko">${esc(hdName(o.s)[1])}</div>
             ${(()=>{const tg=[vbHTML(o.s),idolTag(o.s),o.s._mi!=null?'<span class="vb mid">攻略里的</span>':'',o.s.lk?`<span class="vb like">你要的${esc(o.s.lk)}</span>`:o.s._add?'<span class="vb mid">你加的</span>':(o.s.细||[]).find(k=>trip.subs.has(k)&&!SUBS.追星?.includes(k))?`<span class="vb like">${esc((o.s.细||[]).find(k=>trip.subs.has(k)&&!SUBS.追星?.includes(k)))}</span>`:''].filter(Boolean).join(' ');return tg?`<div style="margin-top:4px">${tg}</div>`:''})()}
             <div class="why">${esc(first(o.s))}</div>
+            ${/午休|关门/.test(misfit(o))?`<span class="flag">${ic('alert')}${esc(misfit(o))}，${esc([o.s.营业,o.s.休息文].filter(Boolean).join('，'))}</span>`:''}
             ${firstNote(o.s)?`<span class="flag">${ic('alert')}${esc(firstNote(o.s))}</span>`:''}</div>
         </button></li>`;
-  const nOpts=d.end?[]:nightOpts(d);
+  const nOpts=d.end?[]:nightOpts(d),flip=tl.cut.some(c=>c.我)?flipDay(trip.cur):null,flipTxt=flip!=null&&!shutCnt(d,cache[d.slug],wdOf(addDay(trip.date,flip)))?'这天就都开着':'休息的店少一些';
+  /* 对调要看别的天开不开门：数据还没下完的，下完再画一次 */
+  if(tl.cut.some(c=>c.我)&&trip.days.some(x=>!cache[x.slug]))Promise.all(trip.days.map(x=>loadDeck(x.slug))).then(()=>{if(!gone()&&view.name==='trip')renderTrip()}).catch(()=>{});
   $('#dayBody').innerHTML=`
     <div class="dayhead">
       <div class="ph" style="${ph?`background-image:url('${esc(ph.src)}')`:''}">${ph?`<a class="credit" href="${esc(ph.页)}" target="_blank" rel="noopener">${esc(ph.作者)} · ${esc(ph.许可)}</a>`:''}</div>
@@ -1127,25 +1202,26 @@ async function renderTrip(){
       <p>${esc(pi?pi.一句话:z.一句话)}</p>
       ${pz.length?`<div class="seg pz" role="radiogroup" aria-label="去${esc(z.名)}的哪一片">${[{名:''},...pz].map(p=>`<button type="button" data-pian="${esc(p.名)}" aria-pressed="${p.名===cur}">${esc(p.名||z.核心名)}</button>`).join('')}</div>`:''}
       <div class="meta"><span>${ic('clock')}<span class="num">${hm(D._t0)}–${hm(tl.dayEnd)}</span></span><span>${ic('pin')}${stops.length} 站</span><span>${ic('walk')}步行共约 <span class="num">${walk}</span> 分钟</span>${tl.night?`<span>晚上到 <span class="num">${hm(tl.end)}</span></span>`:''}</div>
-      <div class="dtime"><label><span>开始</span><select id="dStart" aria-label="这一天几点开始">${opt('',`${hm(t.出门||D.出门)} 出门`,!d.start)}${rng(540,960,30).map(m=>opt(m,hm(m),d.start===m)).join('')}</select></label>
+      <div class="dtime"><label><span>日期</span><input type="date" id="dDate" aria-label="第 ${trip.cur+1} 天是哪天" min="${seoulDate()}" value="${trip.date?addDay(trip.date,trip.cur):''}"></label><label><span>开始</span><select id="dStart" aria-label="这一天几点开始">${opt('',`${hm(t.出门||D.出门)} 出门`,!d.start)}${rng(540,960,30).map(m=>opt(m,hm(m),d.start===m)).join('')}</select></label>
         <label><span>结束</span><select id="dEnd" aria-label="这一天几点结束">${opt('','不限',!d.end)}${rng(720,1320,60).map(m=>opt(m,hm(m),d.end===m)).join('')}</select></label>
-        <small>落地、返程那天可以只排半天</small></div>
+        <small>${dateTip(stops)}落地、返程那天可以只排半天。</small></div>
       <div class="dayact"><select id="swapZone" aria-label="这一天换一个街区"><option value="">换一个街区</option>${OV.街区.filter(o=>o.有数据&&!used.has(o.slug)).map(o=>`<option value="${o.slug}">${esc(o.名)}</option>`).join('')}</select></div>
     </div>
     <div class="themes">${tw.length>1||hasMine?`<h4>这一天怎么走<small>${tw.length+(hasMine?1:0)} 种，左右滑</small></h4><div class="ways" role="radiogroup" aria-label="这一天的走法">${hasMine?`<button class="way" type="button" data-mine aria-pressed="${!d.custom&&useMine(d)}"><small>你的攻略</small><b>按你的攻略</b><span>攻略里勾的 ${d.mine.length} 家，顺路的补齐</span></button>`:''}${tw.map(([x,i])=>{const w=wi.get(i),ov=z.主题[i]||{},fit=(ov.偏好||[]).some(p=>trip.prefs.has(p)),sh2=subHit(ov);
         return `<button class="way" type="button" data-t="${i}" aria-pressed="${!d.custom&&!useMine(d)&&i===d.ti}"><small>${esc(x.类||'')}${sh2.length?`<i>有你要的${esc(sh2[0])}</i>`:fit?'<i>合你的喜好</i>':''}</small><b>${esc(x.标题||x.名)}</b><span>${esc(x.一句||'')}</span><em class="num">${w.n} 站 · ${hm(w.a)}–${hm(w.b)}</em></button>`}).join('')}</div>`:''}
-      <p class="why">${d.custom?`今天的路线按你说的「${esc(d.customWhy||'')}」改过。点上面任一种走法，回到原来的排法。`:useMine(d)?(()=>{const k=stops.filter(s=>s._mi!=null).length,f=stops.length-k-(stops.filter(s=>s._add).length);return `这一天按你贴的攻略排：攻略里的 ${k} 家${f>0?`，加上顺路的 ${f} 家`:''}。先后顺序按营业时间和走路远近排好了。`})():esc(t.为什么)}${(()=>{const a=stops.filter(s=>s.lk&&s._add),w=stops.filter(s=>s.lk&&s.lkFrom);return (a.length?`<br>你说想要${a.map(s=>`${esc(s.lk)}，顺路加了${esc(nameOf(s))}（多走约 ${s.lkm} 分钟）`).join('；')}。不想去点开那一站去掉就行。`:'')
+      <p class="why">${d.custom?`今天的路线按你说的「${esc(d.customWhy||'')}」改过。点上面任一种走法，回到原来的排法。`:useMine(d)?(()=>{const k=stops.filter(s=>s._mi!=null).length,f=stops.length-k-(stops.filter(s=>s._add).length);return `这一天按你贴的攻略排：攻略里的 ${k} 家${f>0?`，加上顺路的 ${f} 家`:''}。先后顺序按营业时间和走路远近排好了。`})():esc(t.为什么)}${(()=>{const a=stops.filter(s=>s.lk&&s._add),w=stops.filter(s=>s.lk&&s.lkFrom);return (a.length?`<br>你说想要${a.map(s=>`${esc(s.lk)}，顺路加了${esc(nameOf(s))}（多走约 ${s.lkm} 分钟）`).join('；')}。不想去点开那一站去掉就行。`:'')+forTxt(stops)
         +(w.length?`<br>你说想吃${w.map(s=>`${esc(s.lk)}，把${esc(s.lkFrom)}换成了附近的${esc(nameOf(s))}`).join('；')}。<button class="textbtn" type="button" id="unLike">换回原来的</button>`:'')})()}</p></div>
     <ol class="stops">${tl.out.slice(0,tl.nDay).map((o,i)=>stopLI(o,i)).join('')}</ol>
-    ${tl.cut.length?`<div class="cut"><b>时间不够，没排进</b>${tl.cut.map(c=>`<span>${esc(nameOf(c.s))}<small>${esc(c.why)}</small></span>`).join('')}</div>`:''}
+    ${tl.cut.length?`<div class="cut"><b>${tl.cut.every(c=>/休息$/.test(c.why))?'那天休息，没排进':tl.cut.some(c=>/休息$/.test(c.why))?'没排进':'时间不够，没排进'}</b>${tl.cut.map(c=>`<span>${esc(nameOf(c.s))}<small>${esc(c.why)}</small></span>`).join('')}${flip!=null?`<button class="textbtn" type="button" id="dFlip" data-j="${flip}">和第 ${flip+1} 天对调，${flipTxt}</button>`:''}</div>`:''}
     ${nOpts.length?`<section class="night"><h4>晚上${tl.night?`<small>${esc(zone(tl.night.slug).名)} · ${esc(tl.night.t.标题||tl.night.t.名)}</small>`:'加一段'}</h4>
       <p class="why">${tl.night?esc(tl.night.t.为什么):`白天约 ${hm(tl.dayEnd)} 走完，晚上可以接着去一处，别的街区也行，路上坐车的时间会算进去。`}</p>
       <div class="ways" role="radiogroup" aria-label="晚上去哪">${nOpts.map(x=>`<button class="way" type="button" data-night="${x.z.slug}|${x.i}" aria-pressed="${!!d.night&&d.night.slug===x.z.slug&&d.night.ti===x.i}"><small>${esc(x.z.名)} · ${x.r?`坐车约 ${x.r} 分钟`:'就在这里'}${trip.subs.has('夜景')&&(x.t.细||[]).includes('夜景')?'<i>有夜景</i>':''}</small><b>${esc(x.t.标题||x.t.名)}</b><span>${esc(x.t.一句||'')}</span></button>`).join('')}</div>
       ${tl.night?`<ol class="stops">${tl.out.slice(tl.nDay).map((o,k)=>stopLI(o,tl.nDay+k)).join('')}</ol><button class="textbtn" type="button" id="noNight">晚上不安排了</button>`:''}</section>`:''}
-    ${stayHTML()}`;
+    ${stayHTML()}
+    ${trip.old?.days?.length?`<button class="textbtn" type="button" id="oldTrip" style="margin-top:16px">换回之前排的那份：${trip.old.days.map(x=>esc(dayNm(x))).join('、')}</button>`:''}`;
   /* 选中的走法卡片滑到看得见的地方（时间改短后自动换成的半天走法常在后面） */
   $('#dayBody').querySelectorAll('.ways').forEach(w=>{const on=w.querySelector('[aria-pressed="true"]');if(on)w.scrollLeft+=on.getBoundingClientRect().left-w.getBoundingClientRect().left-(parseFloat(getComputedStyle(w).scrollPaddingLeft)||0)});
-  view.D=D;view.tl=tl;watchStay();
+  view.D=D;view.tl=tl;if(view.name==='trip')btn(true);nearBtn();watchStay();
   placeMap('#slotTrip');mapDay(D,tl);
 }
 $('#dayTabs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;trip.cur=+b.dataset.i;track('day_view');renderTrip();$('#panel').scrollTo?.({top:0})};
@@ -1158,10 +1234,15 @@ $('#dayBody').onclick=e=>{const s=e.target.closest('[data-s]'),t=e.target.closes
   if(e.target.closest('[data-mine]')){track('theme',{攻略:1});const d=trip.days[trip.cur];d.useMine=true;d.custom=null;d.ride=15;d.undo=null;renderTrip()}
   const nb=e.target.closest('[data-night]');
   if(nb){const d=trip.days[trip.cur],[ns,ni]=nb.dataset.night.split('|');if(!(d.night&&d.night.slug===ns&&d.night.ti===+ni)){d.night={slug:ns,ti:+ni,swaps:{}};track('night_add',{街区:ns,走法:zone(ns).主题[+ni].名,同区:ns===d.slug?1:0});renderTrip()}}
+  if(e.target.closest('#oldTrip')){const o=trip.old;trip.old={days:trip.days,n:trip.n,date:trip.date};trip.days=o.days;trip.n=o.n;trip.date=o.date||'';trip.cur=0;track('trip_back');renderTrip();$('#panel').scrollTo?.({top:0});scrollTo({top:0});toast('换回之前排的那份了')}
+  const fb=e.target.closest('#dFlip');
+  if(fb){const i=trip.cur,j=+fb.dataset.j,T=trip.days,a=T[i],b=T[j],时=x=>({start:x.start,end:x.end}),ta=时(a),tb=时(b);[a,b].forEach(unlike);T[i]=Object.assign(b,ta);T[j]=Object.assign(a,tb);/* 几点开始、结束跟着日子走，不跟街区走 */
+    trip.cur=j;track('day_flip');renderTrip();toast(`第 ${i+1} 天和第 ${j+1} 天对调了`)}
   if(e.target.closest('#noNight')){trip.days[trip.cur].night=null;track('night_remove');renderTrip()}
   if(e.target.closest('#unLike')){const d=trip.days[trip.cur];Object.keys(d.swaps).forEach(k=>{if(d.swaps[k]?.lkFrom){track('like_undo',{细:d.swaps[k].lk});delete d.swaps[k]}});save();renderTrip()}};
 $('#dayBody').onchange=e=>{if(e.target.id==='swapZone'&&e.target.value){track('zone_swap');const z=zone(e.target.value),o=trip.days[trip.cur];
     trip.days[trip.cur]={slug:z.slug,ti:pickTheme(z,undefined,shortDay(o)),swaps:{},...(o.start?{start:o.start}:{}),...(o.end?{end:o.end}:{}),...(o.night?{night:o.night}:{})};renderTrip()}
+  if(e.target.id==='dDate'){const v=e.target.value;trip.date=v?addDay(v,-trip.cur):'';trip.days.forEach(unlike);track('trip_date',{选:v?1:0});renderTrip()}
   /* 设了开始、结束时间：时间短了换成半天的走法，又放长了换回整天的；用户自己选的攻略、AI 改过的不动 */
   if(e.target.id==='dStart'||e.target.id==='dEnd'){const d=trip.days[trip.cur],z=zone(d.slug),v=+e.target.value||0;
     if(e.target.id==='dStart'){if(v)d.start=v;else delete d.start}else{if(v)d.end=v;else delete d.end}
@@ -1173,9 +1254,9 @@ $('#dayBody').onchange=e=>{if(e.target.id==='swapZone'&&e.target.value){track('z
 $('#backHome').onclick=()=>go('home');
 $('#share').onclick=async()=>{track('share');
   const lines=[`首尔 ${trip.days.length} 日`];
-  for(const [i,d] of trip.days.entries()){try{const D=await loadDeck(d.slug);const tl=dayTL(d,D),hd=d.start||d.end?`（${hm(D._t0)}${d.end?'–'+hm(d.end):' 起'}）`:'';lines.push(`第 ${i+1} 天 ${dayNm(d)}${hd}：${tl.out.slice(0,tl.nDay).map(o=>nameOf(o.s)).join(' → ')}`);
+  for(const [i,d] of trip.days.entries()){try{const D=await loadDeck(d.slug);const tl=dayTL(d,D),hd=d.start||d.end?`（${hm(D._t0)}${d.end?'–'+hm(d.end):' 起'}）`:'';lines.push(`第 ${i+1} 天${trip.date?`（${dateTxt(i)}）`:''} ${dayNm(d)}${hd}：${tl.out.slice(0,tl.nDay).map(o=>nameOf(o.s)).join(' → ')}`);
     if(tl.night)lines.push(`　晚上 ${zone(tl.night.slug).名}：${tl.out.slice(tl.nDay).map(o=>nameOf(o.s)).join(' → ')}`)}catch(e){lines.push(`第 ${i+1} 天 ${zone(d.slug).名}`)}}
-  const pay={n:trip.n,w:trip.who==='一个人'?'1':'0',p:[...trip.prefs],q:[...trip.subs],pc:trip.pace,c:trip.cur,d:trip.days.map(d=>{
+  const pay={...(trip.date?{dt:trip.date}:{}),n:trip.n,w:trip.who==='一个人'?'1':'0',p:[...trip.prefs],q:[...trip.subs],pc:trip.pace,c:trip.cur,d:trip.days.map(d=>{
     const sw={};Object.entries(d.swaps||{}).forEach(([k,v])=>{if(v&&v.店&&!v.lk)sw[k]=v.店});
     return{s:d.slug,t:d.ti,...(Object.keys(sw).length?{sw}:{}),...(d.mine&&d.mine.length?{m:d.mine,u:d.useMine===false?0:1}:{}),...(d.custom&&d.custom.length?{cu:d.custom,cw:d.customWhy||'',r:d.ride||15}:{}),...(d.start?{st:d.start}:{}),...(d.end?{en:d.end}:{}),
       ...(d.night?{nt:{s:d.night.slug,t:d.night.ti,...(Object.keys(d.night.swaps||{}).length?{sw:Object.fromEntries(Object.entries(d.night.swaps).filter(([,v])=>v&&v.店).map(([k,v])=>[k,v.店]))}:{})}}:{})}})};
@@ -1190,7 +1271,7 @@ function openStop(i){
   if(view.name==='trip')mapDay(D,view.tl,i);
   const inDay=new Set(stopsOf(d,D).map(x=>x.店));
   /* 换一家：同一类、900 米内，评价好的排前面，近的优先 */
-  const cands=s._add?[]:D.池.filter(p=>p.组===s.组&&(p.结论||p.本地)&&!inDay.has(p.店)).map(p=>({p,m:meters(here,ll(D,p))}))
+  const cands=s._add?[]:D.池.filter(p=>p.组===s.组&&(p.结论||p.本地)&&!p.今休&&!inDay.has(p.店)).map(p=>({p,m:meters(here,ll(D,p))}))
     .filter(c=>c.m<900).sort((a,b)=>(vScore(b.p)-b.m/600)-(vScore(a.p)-a.m/600)).slice(0,3);
   const who=trip.who==='一个人'&&s.一个人&&s.一个人!=='不适用'?s.一个人:'';
   sheet(`<div class="grab"></div>
@@ -1201,7 +1282,7 @@ function openStop(i){
     ${idolHTML(s)}
     ${dishHTML(s)}
     <div class="facts">
-      <div>${ic('clock')}<span>约 <b class="num">${hm(o.到)}</b> 到${o.等?`，要等 ${o.等} 分钟开门`:''}${s.营业?`，营业 ${esc(s.营业)}`:''}${s.人少?`。${esc(s.人少)}`:''}</span></div>
+      <div>${ic('clock')}<span>约 <b class="num">${hm(o.到)}</b> 到${o.等?`，要等 ${o.等} 分钟开门`:''}${s.营业?`，营业 ${esc(s.营业)}${s.周&&s.休息文?`（${esc(s.休息文)}）`:''}`:''}${s.人少?`。${esc(s.人少)}`:''}${weekTxt(s)?`<br><small>${esc(weekTxt(s))}</small>`:''}</span></div>
       ${s.须知?`<div>${ic('alert')}<span>${esc(s.须知)}</span></div>`:''}
       ${who?`<div>${ic('user')}<span>${esc(who)}</span></div>`:''}
     </div>
@@ -1250,7 +1331,7 @@ function nearItems(){
   r.forEach(x=>x.sc=vScore(x.p)-walkMin(x.m)*.04);r.sort((a,b)=>b.sc-a.sc);return{r,lim}}
 const rankTxt=b=>b.replace(/(\d{4}) 트렌드랭킹 서울 TOP 100/,'Kakao $1 首尔人气上升榜前 100');
 function renderNear(){
-  const D=near.D,d=trip.days[trip.cur],same=d&&d.slug===near.slug,stops=same&&view.tl?view.tl.out.slice(0,view.tl.nDay??view.tl.out.length):[];
+  const D=near.D,d=trip.days[trip.cur];setWD(D,d?dayWD(d):-1);const same=d&&d.slug===near.slug,stops=same&&view.tl?view.tl.out.slice(0,view.tl.nDay??view.tl.out.length):[];
   const {r,lim}=nearItems(),shown=r.slice(0,near.n);
   const opts=stops.map((o,i)=>`<option value="s${i}" ${near.sel==='s'+i?'selected':''}>第 ${i+1} 站 ${esc(nameOf(o.s))} 附近</option>`).join('');
   $('#nearBody').innerHTML=`
@@ -1311,7 +1392,7 @@ function openPlace(i){
     ${dishHTML(p)}
     <div class="facts">
       <div>${ic('walk')}<span>离${esc(near.label.replace(/附近$/,''))}走路约 <b class="num">${walkMin(x.m)}</b> 分钟</span></div>
-      ${p.营业?`<div>${ic('clock')}<span>营业 ${esc(p.营业)}${op?`（按首尔时间，${op.t==='营业中'?'现在开着':op.t}）`:''}${p.人少?`。${esc(p.人少)}`:''}</span></div>`:''}
+      ${p.营业||p.今休?`<div>${ic('clock')}<span>${p.今休?`周${WK[D._wd]}休息`:`营业 ${esc(p.营业)}${p.周&&p.休息文?`（${esc(p.休息文)}）`:''}`}${op?`（按首尔时间，${op.t==='营业中'?'现在开着':op.t}）`:''}${p.人少?`。${esc(p.人少)}`:''}${weekTxt(p)?`<br><small>${esc(weekTxt(p))}</small>`:''}</span></div>`:''}
       ${p.须知?`<div>${ic('alert')}<span>${esc(p.须知)}</span></div>`:''}
     </div>
     <div class="acts">${canAdd?(inDay?`<button class="btn sec" type="button" disabled>已经在第 ${trip.cur+1} 天里</button>`:`<button class="btn pri" type="button" id="addDay">加进第 ${trip.cur+1} 天</button>`)
@@ -1325,19 +1406,19 @@ function openPlace(i){
     if(stopsOf(d,D).length>=MAXSTOPS){toast(`第 ${trip.cur+1} 天已经 ${MAXSTOPS} 站了，先去掉或换掉一站再加`);return}
     track('near_add');d.add=[...(d.add||[]),p];view.D=D;view.tl=dayTL(d,D);
     const k=view.tl.out.findIndex(o=>o.s.店===p.店);closeSheet();renderNear();
-    if(k<0){toast(`加进了第 ${trip.cur+1} 天，不过按你设的时间走不到它，在行程页「没排进」里`);return}
+    if(k<0){toast(p.今休?`加进了第 ${trip.cur+1} 天，不过它周${WK[D._wd]}休息，在行程页「没排进」里`:`加进了第 ${trip.cur+1} 天，不过按你设的时间走不到它，在行程页「没排进」里`);return}
     const at=view.tl.out[k].到,h=hoursOf(p);
     toast(h&&at<h[0]?`加进了第 ${trip.cur+1} 天最后一站，约 ${hm(at)} 到，但它 ${hm(h[0])} 才开门，可能要等一会`
       :h&&at>h[1]-30?`加进了第 ${trip.cur+1} 天，不过约 ${hm(at)} 到时它快关门了（${hm(h[1]%1440)} 关）`
       :`加进了第 ${trip.cur+1} 天，排在第 ${k+1} 站，约 ${hm(at)} 到`)});
 }
-/* 店卡底部：营业信息核验的月份和「信息有变」的提醒。营业时间来自 10-22～10-29 抓的 Kakao 面板和详情，所以写 2026.10。
+/* 店卡底部：营业信息核验的月份和「信息有变」的提醒。带 周 的营业时间是 12-26 重取的，写 2026.12；其余来自 10-22～10-29 抓的 Kakao 面板，写 2026.10。
    提醒只记店的编号（Kakao 地点编号，没有就用店名）和问题类型，跟其他点击一起走埋点：网页版接上 Worker 后存进 D1，Claude 版存进 db。
    同一家店一台浏览器只提醒一次 */
-const VERIFIED='2026.10',REPS=['已闭店','营业时间变了','价格涨了','不接待一人食'];
+const VERIFIED=s=>s.周?'2026.12':'2026.10',REPS=['已闭店','营业时间变了','价格涨了','不接待一人食'];
 const poiId=s=>(String(s.kakao链接||'').match(/place\.map\.kakao\.com\/(\d+)/)||[])[1]||s.店;
 const repDone=()=>{try{return JSON.parse(ls.get('sd_rep')||'{}')}catch(_){return{}}};
-const vfyHTML=s=>{const id=poiId(s);return `<div class="vfy" data-poi="${esc(id)}">营业信息核验于 ${VERIFIED} · ${repDone()[id]?'你提醒过这家，谢谢':'<button class="lk" type="button" data-rep>信息有变？提醒我们</button>'}</div>`};
+const vfyHTML=s=>{const id=poiId(s);return `<div class="vfy" data-poi="${esc(id)}">营业信息核验于 ${VERIFIED(s)} · ${repDone()[id]?'你提醒过这家，谢谢':'<button class="lk" type="button" data-rep>信息有变？提醒我们</button>'}</div>`};
 function bindVfy(){const v=$('#sheet .vfy');if(!v)return;v.onclick=e=>{
   if(e.target.closest('[data-rep]')){v.innerHTML=`<p class="ask">这家哪里变了？</p><div class="ops" role="group" aria-label="这家哪里变了">${REPS.map(r=>`<button type="button" data-r="${r}">${r}</button>`).join('')}</div>`;v.querySelector('[data-r]').focus();return}
   const b=e.target.closest('[data-r]');if(!b)return;const id=v.dataset.poi,m=repDone();m[id]=b.dataset.r;ls.set('sd_rep',JSON.stringify(m));
@@ -1377,8 +1458,9 @@ function renderToday(){
         <button class="btn sec block" type="button" id="tNear">${ic('pin')}这附近还有什么好吃好逛的</button>
         <button class="textbtn" type="button" id="tMore" style="justify-self:center">${(s.菜单||[]).length?'看这家的评价和菜单':s.本地||(s.正||[]).length?'看这家的评价':'看这家的详情'}</button></div></div>
     <ol class="rest">${tl.out.map((x,i)=>`<li class="${i<=today.done?'done':''}"><span class="t">${hm(x.到)}</span><span>${i+1}. ${esc(nameOf(x.s))}${x.nt&&!tl.out[i-1]?.nt?' <small>晚上</small>':''}</span></li>`).join('')}</ol>
-    ${o.nt?'':`<section class="replan"><h3>临时改一下</h3><p>下雨了、走不动了、想多逛几家，告诉 AI，它在附近给你换。</p>
-      <form id="rpForm"><input id="rpIn" maxlength="80" placeholder="比如：下雨了" autocomplete="off"><button class="btn pri" type="submit">改</button></form>
+    ${(()=>{const a=tl.out.map(x=>x.s).filter(x=>x._for),c=tl.cut.filter(x=>/休息$/.test(x.why));return a.length||c.length?`<p class="wdn">${a.map(x=>`${esc(x._for.名)}${esc(x._for.因.replace(/^周.休息/,'今天休息'))}，换成了${esc(nameOf(x))}。`).join('')}${c.length?`${c.map(x=>esc(nameOf(x.s))).join('、')}今天休息，没排。`:''}</p>`:''})()}
+    ${o.nt?'':`<section class="replan"><h3>临时改一下</h3><p>${hasAI()?'下雨了、走不动了、想多逛几家，告诉 AI，它在附近给你换。':'遇到下面这几种情况，点一下，剩下的路线马上给你调，不满意可以撤销。这里按写好的规则改，没有用 AI。'}</p>
+      ${hasAI()?'<form id="rpForm"><input id="rpIn" maxlength="80" placeholder="比如：下雨了" autocomplete="off"><button class="btn pri" type="submit">改</button></form>':''}
       <div class="chips">${['下雨了','走不动了，少走点路','想吃点甜的','有点饿'].map(x=>`<button class="chip" type="button" data-rp="${x}">${x}</button>`).join('')}</div>
       <div class="notice" id="rpNo" hidden></div></section>`}`;
   dock(`<button class="btn pri" type="button" id="arrived">到了，下一站</button>`);
@@ -1388,7 +1470,7 @@ function renderToday(){
   $('#tNear').onclick=()=>openNear({D:ref.D||D,slug:ref.nt?d.night.slug:d.slug,at:ref.p,sel:'s'+Math.max(0,today.done),label:today.done>=0?`第 ${today.done+1} 站 ${nameOf(tl.out[today.done].s)} 附近`:`第 ${n+1} 站 ${nameOf(s)} 附近`});
   const rp=v=>askPlan(v);
   if($('#rpForm'))$('#rpForm').onsubmit=e=>{e.preventDefault();if($('#rpIn').value.trim()){track('replan_ask',{输入:'打字'});rp($('#rpIn').value)}};
-  $('#todayBody').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{track('replan_ask',{输入:'快捷'});$('#rpIn').value=b.dataset.rp;rp(b.dataset.rp)});
+  $('#todayBody').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{track('replan_ask',{输入:'快捷'});if($('#rpIn'))$('#rpIn').value=b.dataset.rp;rp(b.dataset.rp)});
   placeMap('#slotToday');mapDay(D,tl,n,today.done);
 }
 
@@ -1404,7 +1486,7 @@ function sched(D,list){let t=D._t0||D.出门,pos=stOf(D);pos=pos?[pos[1],pos[2]]
 function rpLine(p,extra){const r=p.口碑人数||{},口碑=(r.好||r.差)?`${r.好||0}好${r.差||0}差`:'';
   return [nameOf(p),p.组,p.品类,(p.营业||'营业时间不详')+(p.休息文?'，'+p.休息文:''),extra,p.人均?'人均'+p.人均:'',(p.标签||[]).join('、'),口碑,p.追星?'追星：'+p.追星.团体+(p.追星.成员?' '+p.追星.成员:''):''].filter(Boolean).join('｜')}
 function rpCands(D,day){const inDay=new Set(day.map(p=>p.店)),seen=new Set();
-  return [...Object.values(D.候补||{}).flat(),...D.池].map(p=>fresh(D,p)).filter(p=>!inDay.has(p.店)&&!seen.has(p.店)&&seen.add(p.店))
+  return [...Object.values(D.候补||{}).flat(),...D.池].map(p=>fresh(D,p)).filter(p=>!p.今休&&!inDay.has(p.店)&&!seen.has(p.店)&&seen.add(p.店))
     .map(p=>({p,d:Math.min(...day.map(s=>meters(ll(D,s),ll(D,p))))})).filter(o=>o.d<=900).sort((a,b)=>(b.p.结论?1:0)-(a.p.结论?1:0)||a.d-b.d).slice(0,45)}
 function buildPlanPrompt(D,day,K,text){
   const sch=sched(D,day),st=stOf(D);
@@ -1447,10 +1529,12 @@ function applyPlan(D,plan,base,K){
     if(o.done){notes.push(`第 ${o.i} 站已经走完了，没换`);continue}
     if(!p){notes.push(`「${op.换成}」不在附近的店里，没换`);continue}
     if(has(p)){notes.push(`${名(p)} 已经在路线里了`);continue}
+    if(p.今休){notes.push(`${名(p)} 今天休息，没换`);continue}
     changes.push(`第 ${o.i} 站 ${名(o.p)} → ${名(p)}`);o.p=p;o.ai=true}
   for(const op of ops.filter(o=>o&&o.类型==='加').sort((a,b)=>(+b.放在||0)-(+a.放在||0))){const p=pool.get(String(op.店||''));
     if(!p){notes.push(`「${op.店}」不在附近的店里，没加`);continue}
     if(has(p)){notes.push(`${名(p)} 已经在路线里了`);continue}
+    if(p.今休){notes.push(`${名(p)} 今天休息，没加`);continue}
     if(arr.length>=MAXSTOPS){notes.push(`一天最多 ${MAXSTOPS} 站，没加 ${名(p)}`);continue}
     let k=+op.放在>0?arr.findIndex(x=>x.i===+op.放在)+1:0;
     if(+op.放在>0&&k===0){notes.push(`第 ${op.放在} 站不存在，没加 ${名(p)}`);continue}
@@ -1468,7 +1552,7 @@ function applyPlan(D,plan,base,K){
     if(arr.length-K<=(K?1:3)){notes.push(K?'剩下的至少留一站，没再删':'一天至少留 3 站，没再删');continue}
     if(arr[k].p.组==='吃饭'&&meals(arr)<=1){notes.push(`${名(arr[k].p)} 是今天唯一的饭，没删`);continue}
     changes.push(`删了 ${名(arr[k].p)}`);arr.splice(k,1)}
-  let ro=15;if(plan.步行上限!=null&&isFinite(+plan.步行上限)){ro=Math.min(15,Math.max(5,Math.round(+plan.步行上限)));
+  let ro=D._ride||15;if(plan.步行上限!=null&&isFinite(+plan.步行上限)){ro=Math.min(15,Math.max(5,Math.round(+plan.步行上限)));
     if(ro<15)changes.push(`走路超过 ${ro} 分钟的段改成坐车`)}
   /* 到店时已经关门、或换进来的店要等开门超过 30 分钟的，撤回这一步，重算直到没有为止 */
   const old=D._ride;D._ride=ro;
@@ -1483,25 +1567,97 @@ function applyPlan(D,plan,base,K){
   D._ride=old;
   const 未核实=arr.filter(o=>(o.ai||o.added||o.moved)&&!hoursOf(o.p)).map(o=>名(o.p));
   return{ok:true,day:arr.map(o=>o.p),ride:ro,changes,notes,未核实,说明:String(plan.说明||''),ops:ops.length+(ro<15?1:0)}}
+/* ---------- 没有 AI 时的临时改计划（01-02）----------
+   只管「今天」页那四个按钮。规则想出改法，仍交给 applyPlan 把关，再按改完的样子真排一遍时间线：
+   已走过的站没变、没有新的站关门或午休或过了最后点单、没有多出排不进的站，才算数；不行就试下一家。
+   攻略里的店、自己加的店不删不换。说明里的分钟数都从改前改后的时间线算出来。 */
+const 露天=s=>s.组==='拍照景点'?!/馆|画廊|Base Camp/.test(s.中文名)&&/公园|观景台|旧址|市场|宫|清溪川|家屋|汉江|广场/.test(s.中文名+s.品类):s.品类==='传统市场';
+const 甜=s=>s.组==='咖啡甜品'&&(s.品类==='甜品'||(s.细||[]).includes('甜品冰淇淋')||/Gelato/i.test(s.中文名));
+const 面包=s=>s.组==='咖啡甜品'&&(s.品类==='面包'||(s.细||[]).includes('面包控'));
+function rulePlan(text,d,D,base,K){
+  const 名=nameOf,店=s=>s.店,keep=s=>s._mi!=null||s._add||s.lk||(d.add||[]).some(a=>a.店===s.店),cur=d.ride||15,inDay=new Set(base.map(店));
+  const bad=o=>{const h=hoursOf(o.s),t=o.开;return h&&t+(D.停留[o.s.组]||30)>h[1]||o.s.末单&&t>o.s.末单||(o.s.休息||[]).some(([a,b])=>t>=a&&t<b)};
+  const day=tl=>tl.out.slice(0,tl.nDay),tl0=dayTL(d,D),bad0=new Set(day(tl0).filter(bad).map(o=>o.s.店));
+  /* 试一种改法：不合格返回 null */
+  const tryOps=(操作,ride=cur)=>{const r=applyPlan(D,{操作,步行上限:ride},base,K);if(r.notes.some(n=>!/请留意$/.test(n)))return null;
+    const c0=d.custom,r0=d.ride;d.custom=r.day.map(店);d.ride=r.ride;const tl=dayTL(d,D);d.custom=c0;d.ride=r0;
+    const L=day(tl);if(L.map(o=>o.s.店).join('|')!==r.day.map(店).join('|')||tl.cut.length>tl0.cut.length)return null;
+    if(L.some((o,i)=>i>=K&&(bad(o)&&!bad0.has(o.s.店)||!inDay.has(o.s.店)&&o.等>15)))return null;
+    if(ride===cur)r.changes=r.changes.filter(c=>!c.startsWith('走路超过'));
+    return{r,tl,L}};
+  const 走=L=>L.slice(K).reduce((a,o)=>a+(o.leg.走||0),0),路=L=>L.slice(K).reduce((a,o)=>a+o.leg.分,0);
+  const L0=day(tl0),at0=K?L0[K-1].p:stOf(D)?[stOf(D)[1],stOf(D)[2]]:L0[0].p,pool=new Map();
+  const 今天休=new RegExp(`周${'日一二三四五六'[new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).getDay()]}(休息|闭馆)`);
+  [...Object.values(D.候补||{}).flat(),...D.池].forEach(p=>{p=fresh(D,p);if(!inDay.has(p.店)&&verdict(p)?.v!==0&&!p.今休&&!今天休.test(p.须知||''))pool.set(p.店,p)});
+  /* 夹在 a、b 两站之间多走几分钟，评价好的可以稍远一点 */
+  const min=(a,b)=>meters(a,b)*1.3/75,near=(f,a,b,max)=>[...pool.values()].filter(f).map(p=>{const P=ll(D,p);return{p,far:min(a,P),c:min(a,P)+(b?min(P,b)-min(a,b):0)-vScore(p)*2}}).filter(x=>x.far<=max).sort((x,y)=>x.c-y.c).map(x=>x.p);
+  const 还给=(x,say)=>{x.r.说明=say;return x.r},不动=say=>({ok:true,changes:[],notes:[],未核实:[],ops:0,说明:say});
+  const 怎么去=o=>o.leg.走?`走 ${o.leg.走} 分钟`:`坐车约 ${o.leg.坐车} 分钟`,顺延=x=>{const e=L0.at(-1).s.店,a=L0.at(-1).到,b=x.L.find(o=>o.s.店===e)?.到,n=b-a;return n>=10?`，后面的站晚 ${n} 分钟左右`:''};
+  const 自己找='可以点「这附近还有什么好吃好逛的」自己挑。';
+  /* 想吃：下一站就是就不动；后面有就提前；没有就在眼前加一家；站满了或加不进去就换掉后面一站逛的 */
+  const 想吃=(找,叫)=>{
+    for(const f of 找){
+      const n=base[K];if(f(n))return 不动(`下一站 ${名(n)} 就是${叫}，约 ${hm(L0[K].到)} 到，路线不用改。`);
+      const j=base.findIndex((s,i)=>i>K&&f(s));
+      if(j>0){const x=tryOps([{类型:'移',站:j+1,放在:K}]);if(x&&路(x.L)-路(L0)<=12)return 还给(x,`把后面的 ${名(base[j])} 提到了下一站，${怎么去(x.L[K])}。`)}}
+    for(const f of 找){const c=near(f,at0,L0[K].p,15).slice(0,8);
+      for(const p of c){const x=tryOps([{类型:'加',店:p.店,放在:K}]);if(x)return 还给(x,`下一站加了 ${名(p)}（${p.品类}），${怎么去(x.L[K])}${顺延(x)}。`)}
+      const i=base.findIndex((s,i)=>i>=K&&s.组==='逛街'&&!keep(s));
+      if(i>=0)for(const p of c){const x=tryOps([{类型:'换',站:i+1,换成:p.店}]);if(x)return 还给(x,`今天排不下再加一站，把第 ${i+1} 站 ${名(base[i])} 换成了 ${名(p)}（${p.品类}）。`)}}
+    return 不动(`附近没找到现在去合适的${叫}，路线没动。${自己找}`)};
+  const out=(()=>{
+    if(/雨/.test(text)){
+      const L=base.map((s,i)=>({s,i})).filter(o=>o.i>=K&&露天(o.s)),留=L.filter(o=>keep(o.s)),ops=[],换了=[],没换=[];let best=null;
+      const lim=Math.min(cur,10),has四格=base.some(s=>(s.细||[]).includes('人生四格')||s.品类==='拍照');
+      for(const {s,i} of L.filter(o=>!keep(o.s))){
+        const a=i?ll(D,base[i-1]):at0,b=base[i+1]&&ll(D,base[i+1]),used=p=>ops.some(o=>o.换成===p.店);
+        const 室内=p=>!露天(p)&&(!p.追星||trip.prefs.has('追星'))&&!used(p)&&(p.组==='拍照景点'?!(has四格&&p.品类==='拍照'):p.组==='逛街'||p.组==='咖啡甜品');
+        /* 先找能看能拍的室内地方，再找逛的，最后才是咖啡店 */
+        const c=['拍照景点','逛街','咖啡甜品'].flatMap(g=>near(p=>p.组===g&&室内(p),a,b,20).slice(0,6));let ok=false;
+        for(const p of c){const x=tryOps([...ops,{类型:'换',站:i+1,换成:p.店}],lim);if(x){ops.push({类型:'换',站:i+1,换成:p.店});best=x;换了.push(`${名(s)} 换成 ${名(p)}`);ok=true;break}}
+        if(!ok){const x=tryOps([...ops,{类型:'删',站:i+1}],lim);if(x){ops.push({类型:'删',站:i+1});best=x;换了.push(`去掉 ${名(s)}`)}else 没换.push(名(s))}}
+      const 尾=(留.length?`${留.map(o=>名(o.s)).join('、')} 也在室外，是你自己选的，没动。`:'')+(没换.length?`${没换.join('、')} 也在室外，附近没有合适的可换，没动。`:'');
+      const car=x=>x.L.slice(K).some((o,i)=>o.leg.坐车&&L0.find(q=>q.s.店===o.s.店)?.leg.走)?`走路超过 ${lim} 分钟的路改坐车，少淋雨。`:'';
+      if(best){const c=car(best);if(!c)best.r.changes=best.r.changes.filter(t=>!t.startsWith('走路超过'));return 还给(best,`室外的站换掉了：${换了.join('，')}。${c}${尾}`)}
+      const x=lim<cur&&tryOps([],lim),c=x&&car(x);
+      if(c)return 还给(x,`${L.length?'':'剩下的站都在室内，不用换。'}${c}${尾}`);
+      return 不动(L.length?尾:'剩下的站都在室内，路也不长，路线不用改。')}
+    if(/走不动/.test(text)){
+      const ride=cur>8?8:5,opts=[tryOps([],ride)];
+      if(base.length-K>=3)base.forEach((s,i)=>{if(i>K&&!keep(s)&&s.组!=='吃饭')opts.push(tryOps([{类型:'删',站:i+1}],ride))});
+      const A=opts[0],B=opts.slice(1).filter(Boolean).sort((a,b)=>路(a.L)-路(b.L))[0],x=B&&(!A||路(A.L)-路(B.L)>=6)?B:A;
+      if(!x||走(x.L)>=走(L0))return 不动(走(L0)?`剩下的路一共走 ${走(L0)} 分钟，一段最多 ${Math.max(...L0.slice(K).map(o=>o.leg.走||0))} 分钟，路线先不动。累了就在下一站多坐一会儿。`:'剩下的路都已经改成坐车了，路线先不动。累了就在下一站多坐一会儿。');
+      const 删=x===B?x.r.changes.find(c=>c.startsWith('删了'))?.slice(3):'',n=x.L.slice(K).filter(o=>o.leg.坐车).length;
+      if(!x.L.slice(K).some(o=>o.leg.坐车))x.r.changes=x.r.changes.filter(t=>!t.startsWith('走路超过'));
+      return 还给(x,`${删?`去掉了 ${删}，`:''}剩下的路从走 ${走(L0)} 分钟减到 ${走(x.L)} 分钟${n?`，其中 ${n} 段坐车`:''}。`)}
+    if(/甜/.test(text))return 想吃([甜,面包],'甜品');
+    if(/饿/.test(text)){
+      const 饭=s=>s.组==='吃饭',小吃=s=>s.品类==='小吃'||面包(s),后面=base.slice(K).some(饭),吃过=base.slice(0,K).some(饭);
+      return 想吃(后面||!吃过||L0[K].到>=1020?[饭,小吃]:[小吃,饭],'吃的')}
+    return 不动('')})();
+  dayTL(d,D);return out}
+
 let rpCtl=null;
 async function askPlan(text){
   text=String(text||'').trim();if(!text)return;const box=$('#rpNo');box.hidden=false;box.className='rpres';const t0=Date.now(),done=(结果,p)=>track('replan_done',{结果,ms:Date.now()-t0,...p});
   if(越界.test(text)){done('越界拒绝');box.innerHTML=`<p class="neg">${esc(越界说明)}</p>${undoBtn()}`;bindUndo();return}
-  if(!hasAI()){done('没有AI');box.className='notice';box.innerHTML=`网页版还没接上 AI，改计划现在要在 Claude 版里用：<a href="https://claude.ai/artifact/3wojQn5HkEuUWLcQZrd672" target="_blank" rel="noopener">用我的 Claude 账号打开</a>`;return}
   const d=trip.days[trip.cur],D=view.D,K=today.done+1,base=view.tl.out.slice(0,view.tl.nDay??view.tl.out.length).map(o=>o.s),sig=()=>view.tl.out.map(o=>o.s.店).join('|')+'#'+today.done,sig0=sig();
+  const use=r=>{d.undo={custom:d.custom||null,ride:d.ride||15,why:d.customWhy||''};d.custom=r.day.map(p=>p.店);d.ride=r.ride;d.customWhy=text;
+    view.tl=dayTL(d,D);renderToday()};
+  /* 没有 AI：四个按钮按写好的规则改（tools/改计划_规则.js） */
+  if(!hasAI()){const r=rulePlan(text,d,D,base,K);done(r.changes.length?'改成':'不用改',{改动:r.changes.length,方式:'规则'});if(r.changes.length)use(r);showPlan(r);return}
   const ctl=rpCtl=new AbortController();box.innerHTML='<p class="wait">AI 正在改，十几秒左右……</p>';
   try{const sample=await aiUse('sample');if(!sample)throw{code:'no_sample'};
     const plan=await sample.json(buildPlanPrompt(D,base,K,text),{signal:ctl.signal,cache:false});
     /* 等 AI 的时候路线变了（到了下一站、换了一家）：不套用，免得按旧站号改新路线 */
     if(rpCtl!==ctl)return;if(sig()!==sig0){done('路线变了');box.innerHTML='<p>等 AI 的时候路线变了，这次的改法没有用上，请再说一次。</p>';return}
-    const r=applyPlan(D,plan,base,K);done(r.refuse?'拒绝':!r.ok?'没读懂':r.changes.length?'改成':r.ops?'没采用':'不用改',{改动:r.changes.length});
-    if(r.ok&&r.changes.length){d.undo={custom:d.custom||null,ride:d.ride||15,why:d.customWhy||''};d.custom=r.day.map(p=>p.店);d.ride=r.ride;d.customWhy=text;
-      view.tl=dayTL(d,D);renderToday();showPlan(r)}else showPlan(r)}
+    const r=applyPlan(D,plan,base,K);done(r.refuse?'拒绝':!r.ok?'没读懂':r.changes.length?'改成':r.ops?'没采用':'不用改',{改动:r.changes?.length||0});
+    if(r.ok&&r.changes.length)use(r);showPlan(r)}
   catch(e){if(rpCtl!==ctl)return;done('出错',{错:e&&e.code||'其他'});const r=await aiErr(e,'改成');if(rpCtl!==ctl)return;$('#rpNo').innerHTML=`<p>${aiErrHTML({...r,retry:0})}</p>`}
   finally{if(rpCtl===ctl)rpCtl=null}}
 /* 撤销按钮：只要这一天有上一次改动就一直给，不因为之后又问了一句被拒或没改就消失 */
 const undoBtn=()=>trip.days[trip.cur]?.undo?'<button class="textbtn" type="button" id="rpUndo">撤销上一次改动</button>':'';
-function bindUndo(){$('#rpUndo')&&($('#rpUndo').onclick=()=>{const d=trip.days[trip.cur],u=d.undo;if(!u)return;track('replan_undo');d.custom=u.custom;d.ride=u.ride;d.customWhy=u.why;d.undo=null;
+function bindUndo(){$('#rpUndo')&&($('#rpUndo').onclick=()=>{const d=trip.days[trip.cur],u=d.undo;if(!u)return;track('replan_undo',hasAI()?undefined:{方式:'规则'});d.custom=u.custom;d.ride=u.ride;d.customWhy=u.why;d.undo=null;
     view.tl=dayTL(d,view.D);renderToday();toast('已经回到改之前的路线')})}
 function showPlan(r){const box=$('#rpNo');box.hidden=false;box.className='rpres';
   if(r.refuse){box.innerHTML=`<p class="neg">${esc(r.refuse)}</p>${undoBtn()}`;bindUndo();return}
@@ -1720,11 +1876,11 @@ function renderImp(){
       ${p&&vbHTML(p)?`<div style="margin-top:4px">${vbHTML(p)}</div>`:''}
       ${it.cs.length>1?`<select data-pk="${i}" aria-label="选是哪一家">${it.cs.map((x,j)=>`<option value="${j}" ${j===it.pick?'selected':''}>${esc(zone(x.slug).名)} · ${esc(impName(x)[0])}</option>`).join('')}</select>`:''}
       <div class="src">${it.句?`攻略原句「${esc(it.句[0])}<b>${esc(it.句[1])}</b>${esc(it.句[2])}」`:`攻略里写的是「${esc(it.原文)}」`}${c.地址&&!p?` · ${esc(c.地址)}`:''}</div>
-      ${it.why?`<div class="why">${esc(it.why)}</div>`:''}</span></label>`};
+      ${it.why?`<div class="why">${esc(it.why)}</div>`:''}<button class="textbtn wr" type="button" data-wr="${i}">认错了，不是这家</button></span></label>`};
   const by=impPicked(),order=OV.街区.map(z=>z.slug);
   if(imp.rule){const n=s=>its.filter(it=>it.cs.length===1&&it.cs[0].slug===s).length;order.sort((a,b)=>n(b)-n(a))}   /* 按店名找的没有把握高低，店多的街区放前面 */
-  const single=order.map(s=>[s,its.map((it,i)=>[it,i]).filter(([it])=>it.cs.length===1&&it.cs[0].slug===s)]).filter(([,L])=>L.length);
-  const multi=its.map((it,i)=>[it,i]).filter(([it])=>it.cs.length>1);
+  const single=order.map(s=>[s,its.map((it,i)=>[it,i]).filter(([it])=>!it.wrong&&it.cs.length===1&&it.cs[0].slug===s)]).filter(([,L])=>L.length);
+  const multi=its.map((it,i)=>[it,i]).filter(([it])=>!it.wrong&&it.cs.length>1);
   B.innerHTML=`
     ${imp.rule?`<p class="isum">在这篇攻略里找到 <b>${its.length}</b> 家可能要去的店，勾上你想去的。同一个街区的店排在同一天，走路就能到。</p>
     <p class="inote">网页版是按店名找的，没有用 AI：攻略只是顺口提到的店也会列出来，我们没有店卡的店找不到。</p>`:`<p class="isum">从这篇攻略里认出 <b>${its.length+more}</b> 个地点：${[sure?`${sure} 家能直接排进行程`:'',ask?`${ask} 家要你看一眼再勾`:'',more?`${more} 家我们还没有`:''].filter(Boolean).join('，')}。同一个街区的店排在同一天，走路就能到。</p>`}
@@ -1737,6 +1893,8 @@ function renderImp(){
     ${r.找不到.length?`<p class="inote">AI 还列了 ${r.找不到.map(x=>'「'+esc(x.原文)+'」').join('、')}，但${imp.nImg?'攻略文字和截图上读出的字里':'你贴的原文里'}都没有，已经忽略。</p>`:''}
     ${ocrBox()}`;bindOcr(B);
   B.querySelectorAll('[data-it]').forEach(b=>b.onchange=()=>{its[+b.dataset.it].on=b.checked;renderImp()});
+  /* 「认错了」和「不想去」分开记：不想去是取消勾选，认错了从结果里拿掉（F-27） */
+  B.querySelectorAll('[data-wr]').forEach(b=>b.onclick=e=>{e.preventDefault();const i=+b.dataset.wr,it=its[i];it.wrong=true;it.on=false;track('import_wrong',{来源:i<sure?'自动加':i<its.length-K?'待确认':'kakao',...(imp.rule?{方式:'店名'}:{})});renderImp();toast('拿掉了，谢谢告诉我们')});
   B.querySelectorAll('[data-pk]').forEach(s=>{s.onclick=e=>e.preventDefault&&e.stopPropagation();s.onchange=()=>{const it=its[+s.dataset.pk];it.pick=+s.value;it.on=true;renderImp()}});
   const days=Object.keys(by).length,cnt=Object.values(by).reduce((a,L)=>a+L.length,0);
   dock(cnt?`<button class="btn pri" type="button" id="impTrip">${ic('nav')}排进行程：${cnt} 家，${Math.max(days,trip.n)} 天</button>`:`<button class="btn pri" type="button" disabled>先勾选想去的店</button>`);
@@ -1761,7 +1919,7 @@ function impToTrip(){
   const by=impPicked(),gs=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);if(!gs.length)return;
   const rest=OV.街区.filter(z=>z.有数据&&!by[z.slug]).map((z,i)=>({z,s:zScore(z),i})).sort((a,b)=>b.s-a.s||b.z.卡数-a.z.卡数||a.i-b.i).map(o=>o.z);
   const n=Math.max(trip.n,gs.length),cnt=Object.values(by).reduce((a,L)=>a+L.length,0);
-  trip.days=[...gs.map(s=>({slug:s,ti:pickTheme(zone(s)),swaps:{},mine:by[s]})),...rest.slice(0,n-gs.length).map(z=>({slug:z.slug,ti:pickTheme(z),swaps:{}}))];trip.cur=0;
+  keepOld();trip.days=[...gs.map(s=>({slug:s,ti:pickTheme(zone(s)),swaps:{},mine:by[s]})),...rest.slice(0,n-gs.length).map(z=>({slug:z.slug,ti:pickTheme(z),swaps:{}}))];trip.cur=0;
   {const r=imp.res,a=r.加.length,b=r.确认.length,L=imp.items,on=(i,j)=>L.slice(i,j).filter(x=>x.on).length;/* imp.items 按 自动加、待确认、Kakao 的顺序排 */
     track('import_to_trip',{自动加:a,自动加留下:on(0,a),待确认:b,待确认勾上:on(a,a+b),kakao:L.length-a-b,kakao勾上:on(a+b,L.length),家:cnt,攻略天:gs.length,...(imp.rule?{方式:'店名'}:{})});
     track('plan_create',{来源:'读攻略',天:trip.days.length,同行:trip.who,喜好:trip.prefs.size,细分:trip.subs.size,节奏:trip.pace})}
@@ -1770,12 +1928,13 @@ function impToTrip(){
 $('#backImp').onclick=()=>go('home');
 function go(v){view.name=v;$('#vHome').hidden=v!=='home';$('#vTrip').hidden=v!=='trip';$('#vToday').hidden=v!=='today';$('#vNear').hidden=v!=='near';$('#vImp').hidden=v!=='imp';
   scrollTo({top:0});$('#panel').scrollTo?.({top:0});
-  $('#nearHere')&&($('#nearHere').hidden=v!=='trip');
+  nearBtn();
   if(v==='near'){dock('');renderNear()}
   if(v==='imp'){placeMap('#slotImp');renderImp()}
   if(v==='home'){dock('');renderHome();placeMap('#slotHome');mapHome()}
   if(v==='trip'){track('day_view');renderTrip()}
-  if(v==='today')renderToday()}
+  if(v==='today'){view.tl=dayTL(trip.days[trip.cur],view.D);renderToday()}/* 按首尔今天是周几重排 */
+}
 function render(){if(view.name==='home')mapHome();else if(view.name==='trip'&&view.tl)mapDay(view.D,view.tl);else if(view.name==='today')renderToday();else if(view.name==='near')mapNear();else if(view.name==='imp')mapImp()}
 $('#backNear').onclick=()=>go(near.back&&near.back!=='near'?near.back:'trip');
 /* 地图上的「看看这附近有什么」：以地图中间为中心 */
@@ -1808,7 +1967,7 @@ async function openKb(){
   /* 北极星：同一次打开里，同一天的「到了，下一站」点了 2 次以上，算这一天真的照着走了 */
   const used=ss.reduce((a,s)=>{const c={};s.ev.filter(r=>r.e==='arrive').forEach(r=>c[r.d]=(c[r.d]||0)+1);return a+Object.values(c).filter(v=>v>=2).length},0);
   const F=[['打开',()=>true],['开始排',s=>has(s,'import_start')||has(s,'plan_create')],['排出行程',s=>has(s,'plan_create')],['看了行程',s=>has(s,'day_view')],['打开「今天」',s=>has(s,'today_open')],['照着走了',s=>{const c={};s.ev.filter(r=>r.e==='arrive').forEach(r=>c[r.d]=(c[r.d]||0)+1);return Object.values(c).some(v=>v>=2)}]].map(([k,f])=>[k,ss.filter(f).length]);
-  const AIr=r=>r.方式!=='店名',I=all('import_done').filter(AIr),ok=I.filter(r=>r.ok),Tt=all('import_to_trip').filter(AIr),P=all('replan_done'),pr=k=>P.filter(r=>r.结果===k).length;
+  const AIr=r=>r.方式!=='店名',I=all('import_done').filter(AIr),ok=I.filter(r=>r.ok),Tt=all('import_to_trip').filter(AIr),P=all('replan_done').filter(r=>r.方式!=='规则'),pr=k=>P.filter(r=>r.结果===k).length;
   const errs=[...I.filter(r=>!r.ok),...P.filter(r=>r.结果==='出错')].reduce((m,r)=>(m[r.错]=(m[r.错]||0)+1,m),{});
   const c=e=>all(e).length,row=(k,v,sm)=>`<dt>${k}${sm?` <small>${sm}</small>`:''}</dt><dd>${v}</dd>`;
   const last=ss.flatMap(s=>s.ev.map(r=>({...r,at:(s.t0||0)+r.t}))).sort((a,b)=>b.at-a.at).slice(0,15);
@@ -1826,8 +1985,8 @@ async function openKb(){
       ${row('待确认的被勾上',pc(sum(Tt,'待确认勾上'),sum(Tt,'待确认')),'太高说明把握给得太保守')}
       ${row('Kakao 找到的被勾上',pc(sum(Tt,'kakao勾上'),sum(Tt,'kakao')))}
       ${row('截图读完又去改文字',pc(c('import_edit_text'),ok.filter(r=>r.图).length),'抄字出错的信号')}</dl>
-    <h4>临时改计划</h4><dl>
-      ${row('改成',pc(pr('改成'),P.filter(r=>r.结果!=='越界拒绝'&&r.结果!=='没有AI').length),'越界的和没接上 AI 的不算')}${row('改了又撤销',pc(c('replan_undo'),pr('改成')),'越低越好')}
+    <h4>临时改计划（只算用 AI 改的）</h4><dl>
+      ${row('改成',pc(pr('改成'),P.filter(r=>r.结果!=='越界拒绝'&&r.结果!=='没有AI').length),'越界的和没接上 AI 的不算')}${row('改了又撤销',pc(all('replan_undo').filter(r=>r.方式!=='规则').length,pr('改成')),'越低越好')}
       ${row('没采用 / 拒绝 / 越界',`${pr('没采用')} / ${pr('拒绝')} / ${pr('越界拒绝')}`)}${row('出错或没有 AI',pr('出错')+pr('没有AI'))}
       ${row('用时中位',med(P.filter(r=>r.结果!=='越界拒绝'&&r.结果!=='没有AI')))}</dl>
     <h4>路上</h4><dl>
@@ -1839,7 +1998,9 @@ async function openKb(){
   </div>`;$('#sheet').querySelector('[data-x]')?.focus()}
 
 renderHome();placeMap('#slotHome');
-if(window.maplibregl)initMap();else mapFail();
+/* 地图脚本等页面显示出来再加载，卡住也不挡内容（01-02）：先读随页面发布的那份，读不到再去 unpkg，都不行就只是没有地图 */
+const mapJS=(u,...rest)=>{const s=document.createElement('script');s.src=u;s.onload=initMap;s.onerror=()=>rest.length?mapJS(...rest):mapFail();document.head.append(s)};
+mapJS('map/maplibre-gl.js','https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js');
 if(fromShare){go('trip');toast('已打开朋友分享的行程')}
 track('open',{回访:trip.days.length>0,分享:fromShare?1:0,AI:hasClaude()?'claude':AI_URL?'web':0,端:isMobile()?'手机':'电脑'});
 </script>
